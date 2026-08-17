@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#C77B3B">
+<title>Bar Pulmão — Gestão</title>
+
+<!-- PWA & Ícone Oficial da Cerveja -->
+<link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkJhciBQdWxtw6NvIOKAlCBHZXN0w6NvIiwKICAic2hvcnRfbmFtZSI6ICJCYXIgUHVsbcOjbyIsCiAgImRlc2NyaXB0aW9uIjogIlNpc3RlbWEgZGUgR2VzdMOjbyBDb21lcmNpYWwgZSBTdG9jayBkbyBCYXIgUHVsbcOjbyIsCiAgInN0YXJ0X3VybCI6ICIuL2luZGV4Lmh0bWwiLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwRjBEMEIiLAogICJ0aGVtZV9jb2xvciI6ICIjRDQ4MzNFIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQtcHJpbWFyeSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImFzc2V0cy9pY29uLTE5Mi5wbmciLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiYXNzZXRzL2ljb24tNTEyLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLAogICAgICAic2l6ZXMiOiAiMTgweDE4MCIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0K">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- Tailwind CDN & Fonts -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CSS Autônomo Embutido -->
+<style>
+/* ============================================================
+   Bar Pulmão — CSS Oficial de Produção
+   Desenvolvido por Bilar Digital Tech Solutions
+   ============================================================ */
+:root {
+  --bg: #14110F;
+  --surface: #1E1A16;
+  --surface-2: #26211C;
+  --surface-3: #332B23;
+  --line: #3A322A;
+  --accent: #C77B3B;
+  --accent-2: #E8A33D;
+  --text: #F2EAE0;
+  --text-dim: #B8AFA3;
+  --success: #5FAE6C;
+  --danger: #D9614F;
+  --warning: #E0A83E;
+}
+
+.light {
+  --bg: #F7F3EC;
+  --surface: #FFFFFF;
+  --surface-2: #F3EEE4;
+  --surface-3: #E8E0D2;
+  --line: #E2D9C8;
+  --accent: #B9662F;
+  --accent-2: #C77B3B;
+  --text: #241C14;
+  --text-dim: #786C5C;
+  --success: #3E8B4E;
+  --danger: #C1462F;
+  --warning: #B5791E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { min-height: 100%; width: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; transition: background .2s ease, color .2s ease; overflow-x: hidden; }
+.font-display { font-family: 'Fraunces', Georgia, serif; }
+.font-mono { font-family: 'JetBrains Mono', Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+/* Isolamento Estrito de Telas */
+[x-cloak],
+#view-login[style*="display: none"],
+#view-login[style*="display:none"],
+#view-app-shell[style*="display: none"],
+#view-app-shell[style*="display:none"] {
+  display: none !important;
+}
+
+.hidden { display: none; }
+.block { display: block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-around { justify-content: space-around; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
+.w-full { width: 100%; }
+.min-h-screen { min-height: 100vh; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; top: 0; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.top-0 { top: 0; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+.right-0 { right: 0; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-\[90\] { z-index: 90; }
+.z-\[100\] { z-index: 100; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.font-black { font-weight: 900; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.text-5xl { font-size: 3rem; line-height: 1; }
+.text-6xl { font-size: 3.75rem; line-height: 1; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.tracking-wide { letter-spacing: 0.025em; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Espaçamentos */
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-2\.5 > * + * { margin-top: 0.625rem; }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.space-y-3\.5 > * + * { margin-top: 0.875rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.space-y-5 > * + * { margin-top: 1.25rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+.pb-20 { padding-bottom: 5rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+.mt-auto { margin-top: auto; }
+.ml-auto { margin-left: auto; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-5 { margin-bottom: 1.25rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.border-t { border-top: 1px solid var(--line); }
+.border-b { border-bottom: 1px solid var(--line); }
+.border-r { border-right: 1px solid var(--line); }
+.max-w-md { max-width: 28rem; }
+.max-w-sm { max-width: 24rem; }
+.max-w-lg { max-width: 32rem; }
+
+/* Grid & Breakpoints Desktop */
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:inline { display: inline; }
+  .sm\:text-sm { font-size: 0.875rem; }
+  .sm\:text-base { font-size: 1rem; }
+  .sm\:text-lg { font-size: 1.125rem; }
+  .sm\:text-xl { font-size: 1.25rem; }
+  .sm\:text-2xl { font-size: 1.5rem; }
+  .sm\:text-6xl { font-size: 3.75rem; }
+}
+@media (min-width: 768px) {
+  .md\:flex { display: flex; }
+  .md\:hidden { display: none; }
+  .md\:block { display: block; }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .md\:w-64 { width: 16rem; }
+  .md\:p-8 { padding: 2rem; }
+  .md\:pb-0 { padding-bottom: 0; }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Componentes */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.card-2 { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
+.backdrop-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: rgba(30, 26, 22, 0.88); }
+.light .backdrop-blur { background: rgba(255, 255, 255, 0.92); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font-weight: 600; border-radius: 10px; padding: .65rem 1.15rem; transition: .15s ease; cursor: pointer; border: none; text-decoration: none; font-size: .875rem; touch-action: manipulation; }
+.btn:active { transform: scale(0.96); opacity: 0.88; }
+.btn-accent { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); color: #1A140D; font-weight: 700; }
+.btn-accent:hover { opacity: .95; }
+.btn-ghost { background: var(--surface-2); border: 1px solid var(--line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-2); }
+.btn-danger { background: rgba(217, 97, 79, .15); color: var(--danger); border: 1px solid rgba(217, 97, 79, .35); }
+.btn-danger:hover { background: rgba(217, 97, 79, .25); }
+.btn-sm { padding: .35rem .75rem; font-size: .8rem; border-radius: 8px; }
+
+.input { background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: .55rem .85rem; color: var(--text); width: 100%; font-size: .85rem; }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(199, 123, 59, .18); }
+.label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); font-weight: 600; }
+.navlink { display: flex; align-items: center; gap: .75rem; padding: .65rem .85rem; border-radius: 10px; color: var(--text-dim); font-weight: 500; font-size: .9rem; text-decoration: none; }
+.navlink:hover { background: var(--surface-2); color: var(--text); }
+.navlink.active { background: var(--surface-2); color: var(--accent-2); box-shadow: inset 3px 0 0 var(--accent); }
+
+.badge { font-size: .68rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; letter-spacing: .02em; display: inline-flex; align-items: center; gap: .3rem; }
+.badge-open { background: rgba(95, 174, 108, .15); color: var(--success); border: 1px solid rgba(95, 174, 108, .3); }
+.badge-closed { background: rgba(217, 97, 79, .15); color: var(--danger); border: 1px solid rgba(217, 97, 79, .3); }
+.badge-pending { background: rgba(224, 168, 62, .15); color: var(--warning); border: 1px solid rgba(224, 168, 62, .3); }
+.stamp { font-family: 'Fraunces', serif; font-weight: 700; border: 2px solid currentColor; border-radius: 6px; padding: .15rem .6rem; transform: rotate(-3deg); display: inline-block; }
+.ledger-row { border-bottom: 1px dashed var(--line); }
+.ledger-row:last-child { border-bottom: none; }
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.action-btn:active {
+  transform: scale(0.96);
+  opacity: 0.88;
+}
+.action-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-2);
+  transform: translateY(-1px);
+}
+.action-btn.whatsapp {
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #4ADE80;
+  background: rgba(74, 222, 128, 0.08);
+}
+.action-btn.whatsapp:hover {
+  background: rgba(74, 222, 128, 0.2);
+}
+.action-btn.danger {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #F87171;
+  background: rgba(248, 113, 113, 0.08);
+}
+.action-btn.danger:hover {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+.brand-title-gold {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFE082 25%, #FFB300 60%, #FF8F00 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 14px rgba(255, 179, 0, 0.5)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.brand-tagline-capsule {
+  color: #FFF2D6 !important;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  background: rgba(20, 17, 14, 0.8) !important;
+  display: inline-block;
+  padding: 0.35rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid #FFB300 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar-scroll {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 6px; }
+
+/* Scroll Unificado e Fluido (Igual à tela de Produtos) */
+.table-scroll-box {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+}
+.table-scroll-box thead th {
+  background: var(--surface-2);
+}
+
+</style>
+
+<!-- Bibliotecas Auxiliares -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/core-js/3.36.0/minified.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- Firebase SDK Compat -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+<!-- Módulos da Aplicação Embutidos (Execução Instantânea Garantida) -->
+<script>
+// ============================================================
+// Configuração Oficial do Firebase Firestore — Bar Pulmão
+// Desenvolvido por Bilar Digital Tech Solutions
+// ============================================================
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC6styLI1hL8eLYT9EsM8zcpIzE2-2fe-M",
+  authDomain: "bar-pulmao-app.firebaseapp.com",
+  projectId: "bar-pulmao-app",
+  storageBucket: "bar-pulmao-app.firebasestorage.app",
+  messagingSenderId: "844815822040",
+  appId: "1:844815822040:web:41f0bddfc54baf6955bbad"
+};
+
+// Limpa bases IndexedDB legadas que possam estar corrompidas
+if (typeof window !== 'undefined' && 'indexedDB' in window) {
+  try {
+    indexedDB.deleteDatabase('firestore/[bar-pulmao-app]/(default)');
+  } catch(e) {}
+}
+
+window.initFirebaseApp = function() {
+  if (window._cachedFirestore) return window._cachedFirestore;
+  if (typeof firebase !== 'undefined' && window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey) {
+    try {
+      if (!firebase.apps || !firebase.apps.length) {
+        firebase.initializeApp(window.FIREBASE_CONFIG);
+      }
+      var db = firebase.firestore();
+      window._cachedFirestore = db;
+      return db;
+    } catch (err) {
+      console.warn("Aviso Firebase:", err);
+    }
+  }
+  return null;
+};
+
+window.ICONS = {
+  dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>',
+  controlo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V4"/><path d="M8 10.5h8M8 14.5h8M8 18.5h5"/></svg>',
+  produtos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5A6.5 6.5 0 0 0 3 9.5v8.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8.5a6.5 6.5 0 0 0-3-2z"/><path d="M5 6v1"/></svg>',
+  funcionarios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 3-6.2 6.5-6.2s6.5 2.6 6.5 6.2"/><circle cx="17.3" cy="8.3" r="2.6"/><path d="M16.2 14.3c2.5.5 4.4 2.6 4.4 5.7"/></svg>',
+  presenca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2"/></svg>',
+  fecho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="4.5" y="11" width="15" height="9" rx="2"/><path d="M7.3 11V7.3a4.7 4.7 0 0 1 9.4 0V11"/></svg>',
+  notificacoes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M18 8.3a6 6 0 1 0-12 0c0 5-2 6.7-2 6.7h16s-2-1.7-2-6.7"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>',
+  relatorios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>',
+  auditoria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M6.5 2h8l5 5v15h-13Z"/><path d="M14.5 2v6h6M9 13h6M9 17h6M9 9h2"/></svg>',
+  configuracoes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.9 7.9 0 0 0 0-2l1.9-1.6-2-3.4-2.4 1a7.9 7.9 0 0 0-1.7-1L15 3h-4l-.4 3a7.9 7.9 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.9 7.9 0 0 0 0 2l-1.9 1.6 2 3.4 2.4-1a7.9 7.9 0 0 0 1.7 1L11 21h4l.4-3a7.9 7.9 0 0 0 1.7-1l2.4 1 2-3.4-1.9-1.6Z"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.4M19.6 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M18 8.3a6 6 0 1 0-12 0c0 5-2 6.7-2 6.7h16s-2-1.7-2-6.7"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>',
+  volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5.4 5.4 0 0 1 0 7M19.5 5.5a9.6 9.6 0 0 1 0 13"/></svg>',
+  mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  excel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>',
+  broom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="m16 4 3 3-9 9-4-1 1-4 9-9Z"/><path d="M14 6l3 3"/><path d="M3 21l3-3"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.54 2.06.825 3.197.826 3.181 0 5.768-2.586 5.769-5.766.001-3.182-2.585-5.813-6.17-5.813m3.376 8.21c-.14.394-.712.729-1.028.775-.296.044-.683.076-2.146-.532-1.874-.778-3.072-2.695-3.165-2.82-.093-.125-.76-.1.011-.76-.1.996.394 1.157.616 1.488.75.14.062.213.104.287.249.074.145.074.839-.037 1.152"/></svg>'
+};
+
+// Safe helper function that ALWAYS returns a valid string (never undefined)
+window.getIcon = function(key) {
+  return (window.ICONS && window.ICONS[key]) ? window.ICONS[key] : '';
+};
+
+// ============================================================
+// Dicionário Multi-Idioma — Textos 100% Limpos (Sem Emojis Duplicados)
+// ============================================================
+window.TRANSLATIONS = {
+  pt: {
+    tagline: "Gestão simples. Controle total.",
+    dashboard: "Início",
+    controlo: "Controlo do Dia",
+    produtos: "Produtos",
+    presenca: "Presença",
+    fecho: "Fecho do Dia",
+    funcionarios: "Funcionários",
+    notificacoes: "Mensagens",
+    relatorios: "Relatórios",
+    auditoria: "Histórico",
+    configuracoes: "Definições",
+    entrar: "Entrar no sistema",
+    utilizador: "Nome de utilizador",
+    senha: "Senha ou Código",
+    btnEntrar: "ENTRAR",
+    cadastrarAdmin: "Criar Conta de Administrador",
+    primeiroAcesso: "Primeiro Acesso com Código",
+    nomeAdmin: "O seu nome",
+    nomeBar: "Nome do Bar",
+    btnCriarAdmin: "CRIAR CONTA",
+    btnAtivar: "CONFIRMAR E ENTRAR",
+    voltarLogin: "← Voltar",
+    ola: "Olá",
+    vendasHoje: "Vendas de hoje",
+    vendidos: "Bebidas vendidas",
+    stock: "Stock total",
+    presencaHoje: "Presença hoje",
+    stockBaixo: "Stock a terminar",
+    presente: "Em serviço",
+    ausente: "Fora de serviço",
+    entrada: "Entrada",
+    saida: "Vendas",
+    preco: "Preço",
+    inicial: "Stock Inicial",
+    disponivel: "Disponível",
+    remanescente: "Sobrou (Remanescente)",
+    total: "Total",
+    totalUnidades: "Total de unidades",
+    totalVendas: "Total arrecadado",
+    zerarPlanilha: "Limpar Tabela de Hoje",
+    baixarPDF: "Baixar Relatório PDF",
+    baixarExcel: "Baixar Excel",
+    fecharLista: "Fechar o meu turno",
+    fecharDia: "Concluir o dia",
+    reabrirDia: "Reabrir o dia",
+    adicionarProduto: "Registar novo produto",
+    nomeProduto: "Nome do produto",
+    categoria: "Categoria",
+    qtdInicial: "Quantidade inicial",
+    stockMinimo: "Aviso de stock mínimo",
+    cadastrarFunc: "Registar novo funcionário",
+    equipa: "Funcionários do Bar",
+    copiarCreds: "Copiar",
+    whatsapp: "WhatsApp",
+    editar: "Alterar",
+    excluir: "Remover",
+    marcarEntrada: "Registar Entrada",
+    marcarSaida: "Registar Saída",
+    guardarConfig: "Guardar alterações",
+    sair: "Sair da conta"
+  },
+  en: {
+    tagline: "Simple management. Total control.",
+    dashboard: "Home",
+    controlo: "Daily Control",
+    produtos: "Products",
+    presenca: "Attendance",
+    fecho: "Day Closing",
+    funcionarios: "Staff",
+    notificacoes: "Messages",
+    relatorios: "Reports",
+    auditoria: "History",
+    configuracoes: "Settings",
+    entrar: "Sign in",
+    utilizador: "Username",
+    senha: "Password or Code",
+    btnEntrar: "SIGN IN",
+    cadastrarAdmin: "Create Manager Account",
+    primeiroAcesso: "First Access with Code",
+    nomeAdmin: "Your name",
+    nomeBar: "Bar Name",
+    btnCriarAdmin: "CREATE ACCOUNT",
+    btnAtivar: "CONFIRM AND SIGN IN",
+    voltarLogin: "← Back",
+    ola: "Hello",
+    vendasHoje: "Today's Sales",
+    vendidos: "Drinks Sold",
+    stock: "In Stock",
+    presencaHoje: "Attendance",
+    stockBaixo: "Low Stock",
+    presente: "On Duty",
+    ausente: "Off Duty",
+    entrada: "Added",
+    saida: "Sold",
+    preco: "Price",
+    inicial: "Starting Stock",
+    disponivel: "Available",
+    remanescente: "Leftover",
+    total: "Total",
+    totalUnidades: "Total Units",
+    totalVendas: "Total Earnings",
+    zerarPlanilha: "Clear Today's Sheet",
+    baixarPDF: "Download PDF",
+    baixarExcel: "Download Excel",
+    fecharLista: "End My Shift",
+    fecharDia: "Close Day",
+    reabrirDia: "Reopen Day",
+    adicionarProduto: "Add New Product",
+    nomeProduto: "Product Name",
+    categoria: "Category",
+    qtdInicial: "Starting Quantity",
+    stockMinimo: "Low stock alert at",
+    cadastrarFunc: "Register New Employee",
+    equipa: "Bar Team",
+    copiarCreds: "Copy",
+    whatsapp: "WhatsApp",
+    editar: "Edit",
+    excluir: "Remove",
+    marcarEntrada: "Clock In",
+    marcarSaida: "Clock Out",
+    guardarConfig: "Save Changes",
+    sair: "Sign Out"
+  },
+  es: {
+    tagline: "Gestión simple. Control total.",
+    dashboard: "Inicio",
+    controlo: "Control Diario",
+    produtos: "Productos",
+    presenca: "Asistencia",
+    fecho: "Cierre del Día",
+    funcionarios: "Empleados",
+    notificacoes: "Mensajes",
+    relatorios: "Informes",
+    auditoria: "Historial",
+    configuracoes: "Ajustes",
+    entrar: "Iniciar Sesión",
+    utilizador: "Usuario",
+    senha: "Contraseña o Código",
+    btnEntrar: "ENTRAR",
+    cadastrarAdmin: "Crear Cuenta de Gerente",
+    primeiroAcesso: "Primer Acceso con Código",
+    nomeAdmin: "Su nombre",
+    nomeBar: "Nombre del Bar",
+    btnCriarAdmin: "CREAR CUENTA",
+    btnAtivar: "CONFIRMAR Y ENTRAR",
+    voltarLogin: "← Volver",
+    ola: "Hola",
+    vendasHoje: "Ventas de Hoy",
+    vendidos: "Bebidas Vendidas",
+    stock: "Stock Total",
+    presencaHoje: "Asistencia Hoy",
+    stockBaixo: "Stock Bajo",
+    presente: "En Turno",
+    ausente: "Fuera de Turno",
+    entrada: "Entrada",
+    saida: "Ventas",
+    preco: "Precio",
+    inicial: "Stock Inicial",
+    disponivel: "Disponible",
+    remanescente: "Sobrante",
+    total: "Total",
+    totalUnidades: "Total Unidades",
+    totalVendas: "Total Recaudado",
+    zerarPlanilha: "Limpiar Tabla",
+    baixarPDF: "Descargar PDF",
+    baixarExcel: "Descargar Excel",
+    fecharLista: "Terminar Turno",
+    fecharDia: "Cerrar Día",
+    reabrirDia: "Reabrir Día",
+    adicionarProduto: "Añadir Producto",
+    nomeProduto: "Nombre del Producto",
+    categoria: "Categoría",
+    qtdInicial: "Cantidad Inicial",
+    stockMinimo: "Alerta de Stock Mínimo",
+    cadastrarFunc: "Registrar Empleado",
+    equipa: "Equipo del Bar",
+    copiarCreds: "Copiar",
+    whatsapp: "WhatsApp",
+    editar: "Editar",
+    excluir: "Eliminar",
+    marcarEntrada: "Marcar Entrada",
+    marcarSaida: "Marcar Salida",
+    guardarConfig: "Guardar Ajustes",
+    sair: "Cerrar Sesión"
+  },
+  fr: {
+    tagline: "Gestion simple. Contrôle total.",
+    dashboard: "Accueil",
+    controlo: "Contrôle Journalier",
+    produtos: "Produits",
+    presenca: "Présence",
+    fecho: "Clôture du Jour",
+    funcionarios: "Personnel",
+    notificacoes: "Messages",
+    relatorios: "Rapports",
+    auditoria: "Historique",
+    configuracoes: "Paramètres",
+    entrar: "Connexion",
+    utilizador: "Identifiant",
+    senha: "Mot de passe ou Code",
+    btnEntrar: "SE CONNECTER",
+    cadastrarAdmin: "Créer Compte Gérant",
+    primeiroAcesso: "Premier Accès avec Code",
+    nomeAdmin: "Votre nom",
+    nomeBar: "Nom du Bar",
+    btnCriarAdmin: "CRÉER UN COMPTE",
+    btnAtivar: "CONFIRMER ET ENTRER",
+    voltarLogin: "← Retour",
+    ola: "Bonjour",
+    vendasHoje: "Ventes Aujourd'hui",
+    vendidos: "Boissons Vendues",
+    stock: "Stock Total",
+    presencaHoje: "Présence",
+    stockBaixo: "Stock Faible",
+    presente: "En Service",
+    ausente: "Absent",
+    entrada: "Entrée",
+    saida: "Ventes",
+    preco: "Prix",
+    inicial: "Stock Initial",
+    disponivel: "Disponible",
+    remanescente: "Restant",
+    total: "Total",
+    totalUnidades: "Total Unités",
+    totalVendas: "Total Encaissé",
+    zerarPlanilha: "Réinitialiser",
+    baixarPDF: "Télécharger PDF",
+    baixarExcel: "Télécharger Excel",
+    fecharLista: "Clôturer Mon Shift",
+    fecharDia: "Clôturer Journée",
+    reabrirDia: "Rouvrir Journée",
+    adicionarProduto: "Ajouter un Produit",
+    nomeProduto: "Nom du Produit",
+    categoria: "Catégorie",
+    qtdInicial: "Quantité Initiale",
+    stockMinimo: "Alerte Stock Minimum",
+    cadastrarFunc: "Inscrire Employé",
+    equipa: "Équipe du Bar",
+    copiarCreds: "Copier",
+    whatsapp: "WhatsApp",
+    editar: "Modifier",
+    excluir: "Supprimer",
+    marcarEntrada: "Pointer Entrée",
+    marcarSaida: "Pointer Sortie",
+    guardarConfig: "Enregistrer",
+    sair: "Déconnexion"
+  },
+  cga: {
+    tagline: "Kukongomisa ko olova. Ku lawula hinkwaswo.",
+    dashboard: "Kusungula",
+    controlo: "Controlo ya Siku",
+    produtos: "Swakunwa",
+    presenca: "Kuva Kona",
+    fecho: "Ku Pfala Siku",
+    funcionarios: "Vatiri",
+    notificacoes: "Mitiyiso",
+    relatorios: "Mavarunguli",
+    auditoria: "Matimu",
+    configuracoes: "Settings",
+    entrar: "Nghena",
+    utilizador: "Vito ra Mutiri",
+    senha: "Pasiwedi kumbe Khodi",
+    btnEntrar: "NGHENA",
+    cadastrarAdmin: "Yendla Akawunti ya Murhangeri",
+    primeiroAcesso: "Ku Sungula hi Khodi",
+    nomeAdmin: "Vito ra Wena",
+    nomeBar: "Vito ra Bhara",
+    btnCriarAdmin: "YENDLA AKAWUNTI",
+    btnAtivar: "TIYISA NGHENA",
+    voltarLogin: "← Tlhela",
+    ola: "Kuxeweni",
+    vendasHoje: "Swoxavisiwa Namuntlha",
+    vendidos: "Swakunwa leswi xavisiweke",
+    stock: "Swakunwa leswinga kona",
+    presencaHoje: "Kuva kona",
+    stockBaixo: "Switolova",
+    presente: "Akona",
+    ausente: "Ahingo",
+    entrada: "Yengetela",
+    saida: "Xavisiwe",
+    preco: "Nxavo",
+    inicial: "Masungulo",
+    disponivel: "Leswinga kona",
+    remanescente: "Leswisaleke",
+    total: "Hinkwaswo",
+    totalUnidades: "Qtd Hinkwayo",
+    totalVendas: "Mali Hinkwayo",
+    zerarPlanilha: "Sula Hinkwaswo",
+    baixarPDF: "Kopa PDF",
+    baixarExcel: "Kopa Excel",
+    fecharLista: "Pfala Turno",
+    fecharDia: "Pfala Siku",
+    reabrirDia: "Pfula Siku",
+    adicionarProduto: "Yengetela Xakunwa",
+    nomeProduto: "Vito ra Xakunwa",
+    categoria: "Muxaka",
+    qtdInicial: "Qtd ya Masungulo",
+    stockMinimo: "Stock leciniki",
+    cadastrarFunc: "Tsala Mutiri Lomutswa",
+    equipa: "Vatiri va Bhara",
+    copiarCreds: "Kopa",
+    whatsapp: "WhatsApp",
+    editar: "Cinca",
+    excluir: "Sula",
+    marcarEntrada: "Nghena Ntirhweni",
+    marcarSaida: "Huma Ntirhweni",
+    guardarConfig: "Hlayisa",
+    sair: "Huma"
+  }
+};
+
+// Geração e Download Direto de PDF sem abrir janela de impressão
+window.downloadDailyPDF = function(date, barName, userName, activeProducts, recordForFn, entradaTotalFn, disponivelFn, saidaFn, totalVendidoFn, dayTotals, fmtMTFn) {
+  var container = document.createElement('div');
+  container.style.padding = '24px';
+  container.style.background = '#FFFFFF';
+  container.style.color = '#221A12';
+  container.style.fontFamily = 'sans-serif';
+  
+  var rowsHtml = '';
+  for (var i = 0; i < activeProducts.length; i++) {
+    var p = activeProducts[i];
+    var rec = recordForFn(p.id, date);
+    var ent = entradaTotalFn(rec);
+    var disp = disponivelFn(rec);
+    var rem = (rec.remanescente !== null && rec.remanescente !== undefined) ? rec.remanescente : '—';
+    var sai = saidaFn(rec);
+    var tot = totalVendidoFn(rec, p);
+    
+    rowsHtml += '<tr style="border-bottom:1px solid #DDD;">' +
+      '<td style="padding:6px 8px;"><b>' + p.name + '</b></td>' +
+      '<td style="padding:6px 8px;">' + (p.price ? fmtMTFn(p.price) : '—') + '</td>' +
+      '<td style="padding:6px 8px; font-family:monospace;">' + rec.stockInicial + '</td>' +
+      '<td style="padding:6px 8px;">' + ent + '</td>' +
+      '<td style="padding:6px 8px; font-family:monospace;">' + disp + '</td>' +
+      '<td style="padding:6px 8px;">' + rem + '</td>' +
+      '<td style="padding:6px 8px; font-family:monospace;">' + (sai !== null ? sai : '—') + '</td>' +
+      '<td style="padding:6px 8px; font-weight:bold;">' + (tot !== null ? fmtMTFn(tot) : '—') + '</td>' +
+    '</tr>';
+  }
+
+  var totals = dayTotals(date);
+
+  container.innerHTML = 
+    '<div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #D4833E; padding-bottom:10px; margin-bottom:12px;">' +
+      '<div>' +
+        '<h1 style="font-size:22px; font-weight:800; color:#221A12; margin:0;">' + barName + '</h1>' +
+        '<p style="font-size:11px; color:#7A6F60; margin:3px 0 0 0;">Relatório de Controlo Diário de Stock & Vendas</p>' +
+      '</div>' +
+      '<div style="text-align:right;">' +
+        '<p style="font-size:11px; text-transform:uppercase; color:#7A6F60; margin:0;">Data do Controlo</p>' +
+        '<b style="font-size:15px; color:#221A12; font-family:monospace;">' + date + '</b>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex; gap:16px; background:#F1EAE0; padding:8px 12px; border-radius:6px; font-size:12px; margin-bottom:12px;">' +
+      '<div>Operador: <b>' + userName + '</b></div>' +
+      '<div style="margin-left:auto;">Gerado em: <b>' + (new Date().toLocaleString('pt-MZ')) + '</b></div>' +
+    '</div>' +
+    '<div style="display:flex; gap:12px; margin-bottom:12px;">' +
+      '<div style="flex:1; border:1px solid #DDD; border-radius:8px; padding:8px 12px;">' +
+        '<span style="font-size:10px; text-transform:uppercase; color:#7A6F60; display:block;">Total Unidades Vendidas</span>' +
+        '<b style="font-size:18px; color:#B9662F; font-family:monospace;">' + totals.totalUnidades + '</b>' +
+      '</div>' +
+      '<div style="flex:1; border:1px solid #DDD; border-radius:8px; padding:8px 12px;">' +
+        '<span style="font-size:10px; text-transform:uppercase; color:#7A6F60; display:block;">Total Vendas do Dia</span>' +
+        '<b style="font-size:18px; color:#16A34A; font-family:monospace;">' + fmtMTFn(totals.totalVendas) + '</b>' +
+      '</div>' +
+    '</div>' +
+    '<table style="width:100%; border-collapse:collapse; margin-top:10px;">' +
+      '<thead>' +
+        '<tr style="background:#221A12; color:#FFF; font-size:10.5px; text-transform:uppercase;">' +
+          '<th style="padding:6px 8px; text-align:left;">Produto</th><th style="padding:6px 8px; text-align:left;">Preço</th><th style="padding:6px 8px; text-align:left;">Inicial</th><th style="padding:6px 8px; text-align:left;">Entrada</th><th style="padding:6px 8px; text-align:left;">Disponível</th><th style="padding:6px 8px; text-align:left;">Remanescente</th><th style="padding:6px 8px; text-align:left;">Saída</th><th style="padding:6px 8px; text-align:left;">Total Venda</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' +
+        (rowsHtml || '<tr><td colspan="8" style="text-align:center; padding:16px;">Sem produtos registados.</td></tr>') +
+      '</tbody>' +
+    '</table>';
+
+  document.body.appendChild(container);
+
+  var filename = 'Controlo_Diario_' + (barName.replace(/\s+/g, '_')) + '_' + date + '.pdf';
+  var opt = {
+    margin:       10,
+    filename:     filename,
+    image:        { type: 'jpeg', quality: 0.98 },
+    html2canvas:  { scale: 2, useCORS: true },
+    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  if (window.html2pdf) {
+    window.html2pdf().set(opt).from(container).save().then(function() {
+      if (container.parentNode) document.body.removeChild(container);
+    }).catch(function(e) {
+      if (container.parentNode) document.body.removeChild(container);
+    });
+  } else {
+    window.print();
+    if (container.parentNode) document.body.removeChild(container);
+  }
+};
+
+window.downloadReportPDF = function(barName, userName, rangeText, salesRows, totalVendas, totalUnidades, fmtMTFn) {
+  var container = document.createElement('div');
+  container.style.padding = '24px';
+  container.style.background = '#FFFFFF';
+  container.style.color = '#221A12';
+  container.style.fontFamily = 'sans-serif';
+
+  var rowsHtml = '';
+  for (var i = 0; i < salesRows.length; i++) {
+    var r = salesRows[i];
+    rowsHtml += '<tr style="border-bottom:1px solid #DDD;">' +
+      '<td style="padding:6px 8px; font-family:monospace;">' + r.date + '</td>' +
+      '<td style="padding:6px 8px;"><b>' + r.product + '</b></td>' +
+      '<td style="padding:6px 8px; font-family:monospace;">' + r.saida + '</td>' +
+      '<td style="padding:6px 8px;">' + (r.price ? fmtMTFn(r.price) : '—') + '</td>' +
+      '<td style="padding:6px 8px; font-weight:bold;">' + (r.total ? fmtMTFn(r.total) : '—') + '</td>' +
+    '</tr>';
+  }
+
+  container.innerHTML = 
+    '<div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #D4833E; padding-bottom:10px; margin-bottom:12px;">' +
+      '<div>' +
+        '<h1 style="font-size:22px; font-weight:800; color:#221A12; margin:0;">' + barName + '</h1>' +
+        '<p style="font-size:11px; color:#7A6F60; margin:3px 0 0 0;">Relatório Consolidado de Vendas</p>' +
+      '</div>' +
+      '<div style="text-align:right;">' +
+        '<p style="font-size:11px; text-transform:uppercase; color:#7A6F60; margin:0;">Período</p>' +
+        '<b style="font-size:14px; color:#221A12;">' + rangeText + '</b>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex; gap:16px; background:#F1EAE0; padding:8px 12px; border-radius:6px; font-size:12px; margin-bottom:12px;">' +
+      '<div>Operador: <b>' + userName + '</b></div>' +
+      '<div style="margin-left:auto;">Gerado em: <b>' + (new Date().toLocaleString('pt-MZ')) + '</b></div>' +
+    '</div>' +
+    '<div style="display:flex; gap:12px; margin-bottom:12px;">' +
+      '<div style="flex:1; border:1px solid #DDD; border-radius:8px; padding:8px 12px;">' +
+        '<span style="font-size:10px; text-transform:uppercase; color:#7A6F60; display:block;">Total Unidades Vendidas</span>' +
+        '<b style="font-size:18px; color:#B9662F; font-family:monospace;">' + totalUnidades + '</b>' +
+      '</div>' +
+      '<div style="flex:1; border:1px solid #DDD; border-radius:8px; padding:8px 12px;">' +
+        '<span style="font-size:10px; text-transform:uppercase; color:#7A6F60; display:block;">Volume de Vendas</span>' +
+        '<b style="font-size:18px; color:#16A34A; font-family:monospace;">' + fmtMTFn(totalVendas) + '</b>' +
+      '</div>' +
+    '</div>' +
+    '<table style="width:100%; border-collapse:collapse; margin-top:10px;">' +
+      '<thead>' +
+        '<tr style="background:#221A12; color:#FFF; font-size:10.5px; text-transform:uppercase;">' +
+          '<th style="padding:6px 8px; text-align:left;">Data</th><th style="padding:6px 8px; text-align:left;">Produto</th><th style="padding:6px 8px; text-align:left;">Saída (Qtd)</th><th style="padding:6px 8px; text-align:left;">Preço Unitário</th><th style="padding:6px 8px; text-align:left;">Total</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' +
+        (rowsHtml || '<tr><td colspan="5" style="text-align:center; padding:16px;">Sem vendas registadas no período.</td></tr>') +
+      '</tbody>' +
+    '</table>';
+
+  document.body.appendChild(container);
+
+  var filename = 'Relatorio_Vendas_' + (barName.replace(/\s+/g, '_')) + '.pdf';
+  var opt = {
+    margin:       10,
+    filename:     filename,
+    image:        { type: 'jpeg', quality: 0.98 },
+    html2canvas:  { scale: 2, useCORS: true },
+    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  if (window.html2pdf) {
+    window.html2pdf().set(opt).from(container).save().then(function() {
+      if (container.parentNode) document.body.removeChild(container);
+    }).catch(function(e) {
+      if (container.parentNode) document.body.removeChild(container);
+    });
+  } else {
+    window.print();
+    if (container.parentNode) document.body.removeChild(container);
+  }
+};
+
+function sanitize(obj) {
+  try {
+    return JSON.parse(JSON.stringify(obj));
+  } catch(e) {
+    return obj;
+  }
+}
+
+function sanitize(obj) {
+  try {
+    return JSON.parse(JSON.stringify(obj));
+  } catch(e) {
+    return obj;
+  }
+}
+
+function sanitize(obj) {
+  try {
+    return JSON.parse(JSON.stringify(obj));
+  } catch(e) {
+    return obj;
+  }
+}
+
+function sanitize(obj) {
+  try {
+    return JSON.parse(JSON.stringify(obj));
+  } catch(e) {
+    return obj;
+  }
+}
+
+function sanitize(obj) {
+  try {
+    return JSON.parse(JSON.stringify(obj));
+  } catch(e) {
+    return obj;
+  }
+}
+
+function sanitize(obj) {
+  try {
+    return JSON.parse(JSON.stringify(obj));
+  } catch(e) {
+    return obj;
+  }
+}
+
+function app() {
+  return {
+    currentUser: null,
+    currentBarId: '',
+    darkMode: true,
+    voiceEnabled: true,
+    voiceGender: 'masculina',
+    voiceAccent: 'pt-PT',
+    currentLang: 'pt',
+
+    loginUsername: '', loginSenha: '', loginError: '',
+    showSignup: false, suNome: '', suUsername: '', suSenha: '', suBarName: 'BAR PULMÃO', signupError: '',
+    showActivate: false, acUsername: '', acCode: '', activateError: '',
+    showProfile: false, profNome: '', profTelefone: '', profUsername: '', profSenha: '',
+    view: 'dashboard',
+    selectedDate: '',
+    toasts: [],
+    confirmDialog: { show: false, message: '', onConfirm: null },
+    printContext: { type: null, date: null },
+
+    categories: [
+      'Cerveja', 'Sidra', 'Refrigerante', 'Energético', 'Água', 'Sumo', 
+      'Whisky', 'Gin', 'Vodka', 'Licor', 'Vinho', 'Bebida Espirituosa', 
+      'Cocktails & Doses', 'Petiscos', 'Outro'
+    ],
+    newCategoryInput: '',
+    showNewCategoryModal: false,
+
+    employees: [],
+    products: [],
+    daily: {},
+    attendance: [],
+    notifications: [],
+    auditLogs: [],
+    settings: {
+      barName: 'BAR PULMÃO',
+      tagline: 'Gestão simples. Controle total.',
+      horaEntrada: '08:00',
+      horaSaida: '17:00',
+      lateWarningEnabled: true,
+      stockMinimoPadrao: 10
+    },
+
+    db: null,
+    isCloudLoaded: false,
+
+    entradaInputs: {},
+    editingEntrada: {}, entradaEditInputs: {},
+    remInputs: {}, editingRem: {},
+    stockIniInputs: {}, editingStockIni: {},
+    
+    // Edição de Funcionários
+    editingUser: null, editUserNome: '', editUserUsername: '', editUserCode: '', editUserPhone: '',
+    
+    // Cadastro e Edição de Produtos Completa
+    newProdName: '', newProdCategory: 'Cerveja', newProdQtyInicial: '', newProdPrice: '', newProdStockMin: '',
+    editingProduct: null, editProdName: '', editProdCategory: 'Cerveja', editPrice: '', editStockMin: '',
+    
+    newUserNome: '', newUserUsername: '', newUserTelefone: '',
+    lastGeneratedCode: '', lastGeneratedUsername: '',
+    reportRange: 'today', reportStart: '', reportEnd: '',
+
+    defaultCatalog: function() {
+      return [
+        {id:'p_2m_gd', name:'2M Grande', category:'Cerveja', price:40, stockMinimo:20, active:true, status:'active'},
+        {id:'p_2m_lt', name:'2M Lata', category:'Cerveja', price:35, stockMinimo:20, active:true, status:'active'},
+        {id:'p_2m_tx', name:'2M Txoti', category:'Cerveja', price:30, stockMinimo:15, active:true, status:'active'},
+        {id:'p_man_gd', name:'Manica Grande', category:'Cerveja', price:45, stockMinimo:15, active:true, status:'active'},
+        {id:'p_man_lt', name:'Manica a lata', category:'Cerveja', price:40, stockMinimo:15, active:true, status:'active'},
+        {id:'p_preta_gd', name:'Laurentina Preta Grande', category:'Cerveja', price:45, stockMinimo:10, active:true, status:'active'},
+        {id:'p_preta_pq', name:'Laurentina Preta Pequena', category:'Cerveja', price:35, stockMinimo:10, active:true, status:'active'},
+        {id:'p_clara_gd', name:'Laurentina Clara', category:'Cerveja', price:40, stockMinimo:10, active:true, status:'active'},
+        {id:'p_heineken_gf', name:'Heineken Garrafa', category:'Cerveja', price:90, stockMinimo:10, active:true, status:'active'},
+        {id:'p_heineken_lt', name:'Heineken a lata', category:'Cerveja', price:80, stockMinimo:10, active:true, status:'active'},
+        {id:'p_corona', name:'Corona Extra', category:'Cerveja', price:100, stockMinimo:10, active:true, status:'active'},
+        {id:'p_txilar_gf', name:'Txilar a garrafa', category:'Cerveja', price:40, stockMinimo:15, active:true, status:'active'},
+        {id:'p_impala_gf', name:'Impala a garrafa', category:'Cerveja', price:30, stockMinimo:15, active:true, status:'active'},
+        {id:'p_impala_lt', name:'Impala a lata', category:'Cerveja', price:25, stockMinimo:15, active:true, status:'active'},
+        {id:'p_lite', name:'Castle Lite', category:'Cerveja', price:45, stockMinimo:10, active:true, status:'active'},
+        {id:'p_stella', name:'Stella Artois', category:'Cerveja', price:90, stockMinimo:10, active:true, status:'active'},
+        {id:'p_budweiser', name:'Budweiser', category:'Cerveja', price:80, stockMinimo:10, active:true, status:'active'},
+        {id:'p_windhoek', name:'Windhoek Lager', category:'Cerveja', price:75, stockMinimo:10, active:true, status:'active'},
+        {id:'p_flying_fish', name:'Flying Fish Lemon', category:'Cerveja', price:50, stockMinimo:10, active:true, status:'active'},
+        {id:'p_savana_dry', name:'Savana Dry', category:'Sidra', price:70, stockMinimo:10, active:true, status:'active'},
+        {id:'p_savana_light', name:'Savana Light', category:'Sidra', price:70, stockMinimo:10, active:true, status:'active'},
+        {id:'p_brutal', name:'Brutal Fruit', category:'Sidra', price:70, stockMinimo:10, active:true, status:'active'},
+        {id:'p_hunters_dry', name:"Hunter's Dry", category:'Sidra', price:65, stockMinimo:10, active:true, status:'active'},
+        {id:'p_hunters_gold', name:"Hunter's Gold", category:'Sidra', price:65, stockMinimo:10, active:true, status:'active'},
+        {id:'p_bernini', name:'Bernini', category:'Sidra', price:65, stockMinimo:10, active:true, status:'active'},
+        {id:'p_smirnoff_spin', name:'Smirnoff Spin', category:'Sidra', price:75, stockMinimo:10, active:true, status:'active'},
+        {id:'p_smirnoff_storm', name:'Smirnoff Storm', category:'Sidra', price:75, stockMinimo:10, active:true, status:'active'},
+        {id:'p_coca_lt', name:'Coca-Cola Lata', category:'Refrigerante', price:25, stockMinimo:15, active:true, status:'active'},
+        {id:'p_coca_1l', name:'Coca-Cola 1L', category:'Refrigerante', price:50, stockMinimo:10, active:true, status:'active'},
+        {id:'p_coca_2l', name:'Coca-Cola 2L', category:'Refrigerante', price:80, stockMinimo:10, active:true, status:'active'},
+        {id:'p_fanta_lt', name:'Fanta Laranja Lata', category:'Refrigerante', price:25, stockMinimo:15, active:true, status:'active'},
+        {id:'p_sprite_lt', name:'Sprite Lata', category:'Refrigerante', price:25, stockMinimo:15, active:true, status:'active'},
+        {id:'p_sparletta', name:'Sparletta Lata', category:'Refrigerante', price:25, stockMinimo:10, active:true, status:'active'},
+        {id:'p_tonica', name:'Schweppes Tónica', category:'Refrigerante', price:35, stockMinimo:10, active:true, status:'active'},
+        {id:'p_redbull', name:'Red Bull Energy Drink', category:'Energético', price:100, stockMinimo:10, active:true, status:'active'},
+        {id:'p_dragon', name:'Dragon Energy Drink', category:'Energético', price:50, stockMinimo:10, active:true, status:'active'},
+        {id:'p_switch', name:'Switch Energy', category:'Energético', price:40, stockMinimo:10, active:true, status:'active'},
+        {id:'p_agua_500', name:'Água Mineral Namaacha 500ml', category:'Água', price:25, stockMinimo:20, active:true, status:'active'},
+        {id:'p_agua_15', name:'Água Mineral Namaacha 1.5L', category:'Água', price:50, stockMinimo:10, active:true, status:'active'},
+        {id:'p_compal_1l', name:'Sumo Compal 1L', category:'Sumo', price:90, stockMinimo:10, active:true, status:'active'},
+        {id:'p_santal_1l', name:'Sumo Santal 1L', category:'Sumo', price:90, stockMinimo:10, active:true, status:'active'},
+        {id:'p_jw_red', name:'Johnnie Walker Red Label (Dose)', category:'Whisky', price:120, stockMinimo:5, active:true, status:'active'},
+        {id:'p_jw_black', name:'Johnnie Walker Black Label (Dose)', category:'Whisky', price:200, stockMinimo:5, active:true, status:'active'},
+        {id:'p_jameson', name:'Jameson Irish Whiskey (Dose)', category:'Whisky', price:150, stockMinimo:5, active:true, status:'active'},
+        {id:'p_jack_daniels', name:"Jack Daniel's (Dose)", category:'Whisky', price:180, stockMinimo:5, active:true, status:'active'},
+        {id:'p_smirnoff_vodka', name:'Vodka Smirnoff (Dose)', category:'Vodka', price:80, stockMinimo:5, active:true, status:'active'},
+        {id:'p_gordons_gin', name:"Gordon's London Dry Gin (Dose)", category:'Gin', price:90, stockMinimo:5, active:true, status:'active'},
+        {id:'p_tanqueray', name:'Tanqueray Gin (Dose)', category:'Gin', price:160, stockMinimo:5, active:true, status:'active'},
+        {id:'p_amarula', name:'Amarula Cream (Dose)', category:'Licor', price:100, stockMinimo:5, active:true, status:'active'},
+        {id:'p_jager', name:'Jägermeister (Dose)', category:'Licor', price:120, stockMinimo:5, active:true, status:'active'},
+        {id:'p_vinho_tinto', name:'Vinho Tinto D. Ermelinda (Garrafa)', category:'Vinho', price:550, stockMinimo:5, active:true, status:'active'},
+        {id:'p_vinho_branco', name:'Vinho Branco Casal Garcia (Garrafa)', category:'Vinho', price:600, stockMinimo:5, active:true, status:'active'},
+        {id:'p_vinho_caixa', name:'Vinho de Caixa Quinta da Gandarela 5L', category:'Vinho', price:850, stockMinimo:3, active:true, status:'active'}
+      ];
+    },
+
+    todayStr: function() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    },
+
+    nowTime: function() {
+      var d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    },
+
+    fmtMT: function(v) {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      return Number(v).toLocaleString('pt-MZ', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' MT';
+    },
+
+    formatDateLong: function(dateStr) {
+      if (!dateStr) return '—';
+      var d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('pt-MZ', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+    },
+
+    formatDateTime: function(ts) {
+      if (!ts) return '—';
+      return new Date(ts).toLocaleString('pt-MZ');
+    },
+
+    diffMinutes: function(t1, t2) {
+      var p1 = t1.split(':').map(Number);
+      var p2 = t2.split(':').map(Number);
+      return (p2[0] * 60 + p2[1]) - (p1[0] * 60 + p1[1]);
+    },
+
+    fmtHours: function(min) {
+      if (min === null || min === undefined) return '—';
+      var h = Math.floor(min / 60), m = min % 60;
+      return h + 'h' + String(m).padStart(2, '0');
+    },
+
+    t: function(key) {
+      var dict = window.TRANSLATIONS && window.TRANSLATIONS[this.currentLang] ? window.TRANSLATIONS[this.currentLang] : (window.TRANSLATIONS ? window.TRANSLATIONS.pt : {});
+      return dict && dict[key] ? dict[key] : key;
+    },
+
+    changeLang: function(lang) {
+      this.currentLang = lang;
+      localStorage.setItem('bp_lang', lang);
+      this.toast(this.t('dashboard') + ' atualizado.');
+    },
+
+    userRole: function() { return this.currentUser ? this.currentUser.role : ''; },
+    userNome: function() { return this.currentUser ? this.currentUser.nome : ''; },
+    isAdmin: function() { return this.currentUser && this.currentUser.role === 'admin'; },
+
+    get menuItems() {
+      var base = [
+        { id: 'dashboard', label: 'Início' },
+        { id: 'controlo', label: 'Controlo do Dia' },
+        { id: 'produtos', label: 'Produtos' },
+        { id: 'presenca', label: 'Presença' },
+        { id: 'fecho', label: 'Fecho do Dia' },
+      ];
+      if (this.isAdmin()) {
+        base.push(
+          { id: 'funcionarios', label: 'Funcionários' },
+          { id: 'notificacoes', label: 'Mensagens' },
+          { id: 'relatorios', label: 'Relatórios' },
+          { id: 'auditoria', label: 'Histórico' },
+          { id: 'configuracoes', label: 'Definições' }
+        );
+      }
+      return base;
+    },
+
+    menuLabel: function(id) { return this.t(id); },
+    goTo: function(id) { this.view = id; },
+    menuIcon: function(id) { return (window.ICONS && window.ICONS[id]) ? window.ICONS[id] : ''; },
+
+    attendanceTime: function(empId) {
+      var a = this.attendanceToday(empId);
+      return a && a.entryTime ? a.entryTime : '—';
+    },
+
+    safeVal: function(v, fallback) {
+      if (fallback === undefined) fallback = '—';
+      return (v !== null && v !== undefined && v !== '') ? v : fallback;
+    },
+
+    getDb: function() {
+      if (!this.db && typeof window.initFirebaseApp === 'function') {
+        this.db = window.initFirebaseApp();
+      }
+      return this.db;
+    },
+
+        // PWA & Instalação Móvel
+    canInstallApp: false,
+    deferredInstallPrompt: null,
+    isIOS: false,
+    showIOSInstallTip: false,
+
+    initPWA: function() {
+      var self = this;
+      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone || document.referrer.includes('android-app://');
+      
+      // Deteta iOS
+      var ua = window.navigator.userAgent.toLowerCase();
+      this.isIOS = /iphone|ipad|ipod/.test(ua);
+
+      if (!isStandalone) {
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          self.deferredInstallPrompt = e;
+          self.canInstallApp = true;
+        });
+
+        if (this.isIOS && !isStandalone && !localStorage.getItem('bp_ios_tip_closed')) {
+          this.showIOSInstallTip = true;
+        }
+      }
+    },
+
+    installPWA: function() {
+      var self = this;
+      if (this.deferredInstallPrompt) {
+        this.deferredInstallPrompt.prompt();
+        this.deferredInstallPrompt.userChoice.then(function(choiceResult) {
+          if (choiceResult.outcome === 'accepted') {
+            self.toast('Aplicação instalada com sucesso!');
+            self.canInstallApp = false;
+          }
+          self.deferredInstallPrompt = null;
+        });
+      } else if (this.isIOS) {
+        this.showIOSInstallTip = true;
+      } else {
+        this.toast('Abra as opções do navegador (⋮) e selecione "Instalar aplicação" ou "Adicionar ao ecrã principal".');
+      }
+    },
+
+    init: function() {
+      this.initPWA();
+      this.selectedDate = this.todayStr();
+      var theme = localStorage.getItem('bp_theme');
+      if (theme) this.darkMode = theme === 'dark';
+      var voice = localStorage.getItem('bp_voice');
+      if (voice) this.voiceEnabled = voice === 'on';
+      var gender = localStorage.getItem('bp_voice_gender');
+      if (gender) this.voiceGender = gender;
+      var accent = localStorage.getItem('bp_voice_accent');
+      if (accent) this.voiceAccent = accent;
+      var lang = localStorage.getItem('bp_lang');
+      if (lang) this.currentLang = lang;
+
+      this.products = this.defaultCatalog();
+      this.getDb();
+
+      // Pré-aquecimento de vozes Web Speech
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = function() {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      // Restauração Híbrida de Sessão Local (0ms de carregamento inicial)
+      var sess = localStorage.getItem('bp_saas_sess');
+      if (sess) {
+        try {
+          var s = JSON.parse(sess);
+          if (s && s.user && s.barId) {
+            this.currentUser = s.user;
+            this.currentBarId = s.barId;
+            var localCache = localStorage.getItem('bp_cache_' + s.barId);
+            if (localCache) {
+              var c = JSON.parse(localCache);
+              if (c) {
+                this.employees = c.employees || [];
+                this.products = (c.products && c.products.length > 0) ? c.products : this.defaultCatalog();
+                this.daily = c.daily || {};
+                this.attendance = c.attendance || [];
+                this.notifications = c.notifications || [];
+                this.auditLogs = c.auditLogs || [];
+                if (c.categories && c.categories.length > 0) this.categories = c.categories;
+                if (c.settings) this.settings = Object.assign(this.settings, c.settings);
+              }
+            }
+            this.listenBar(s.barId);
+          }
+        } catch(e) {}
+      }
+    },
+
+    listenBar: function(barId) {
+      var db = this.getDb();
+      if (!db || !barId) return;
+      var self = this;
+      db.collection('bars').doc(barId).onSnapshot(function(doc) {
+        if (doc.exists) {
+          var d = doc.data();
+          if (d) {
+            // Mescla segura para nunca apagar funcionários ou produtos locais
+            if (d.employees && d.employees.length > 0) {
+              self.employees = d.employees;
+            }
+            if (d.products && d.products.length > 0) {
+              self.products = d.products;
+            } else if (!self.products || self.products.length === 0) {
+              self.products = self.defaultCatalog();
+            }
+            if (d.daily) {
+              self.daily = Object.assign({}, self.daily, d.daily);
+            }
+            if (d.attendance && d.attendance.length > 0) {
+              self.attendance = d.attendance;
+            }
+            if (d.notifications && d.notifications.length > 0) {
+              self.notifications = d.notifications;
+            }
+            if (d.auditLogs && d.auditLogs.length > 0) {
+              self.auditLogs = d.auditLogs;
+            }
+            if (d.categories && d.categories.length > 0) {
+              self.categories = d.categories;
+            }
+            if (d.settings) {
+              self.settings = Object.assign(self.settings, d.settings);
+            }
+            self.isCloudLoaded = true;
+            localStorage.setItem('bp_cache_' + barId, JSON.stringify(sanitize(self.barSnapshotData())));
+          }
+        } else {
+          self.isCloudLoaded = true;
+          self.persistBar();
+        }
+      }, function(err) {
+        console.warn('Sync aviso:', err);
+      });
+    },
+
+    barSnapshotData: function() {
+      return {
+        barId: this.currentBarId,
+        settings: this.settings,
+        categories: this.categories,
+        employees: this.employees,
+        products: this.products,
+        daily: this.daily,
+        attendance: this.attendance,
+        notifications: this.notifications,
+        auditLogs: this.auditLogs,
+        updatedAt: Date.now()
+      };
+    },
+
+    persistBar: function() {
+      if (!this.currentBarId) return;
+      var barData = sanitize(this.barSnapshotData());
+      localStorage.setItem('bp_cache_' + this.currentBarId, JSON.stringify(barData));
+      var db = this.getDb();
+      if (db) {
+        db.collection('bars').doc(this.currentBarId).set(barData, { merge: true }).catch(function(e){
+          console.warn('Persist aviso:', e);
+        });
+      }
+    },
+
+    logAudit: function(action, details) {
+      var entry = {
+        id: 'aud_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        userName: this.userNome() || 'Sistema',
+        action: action,
+        details: details,
+        timestamp: Date.now()
+      };
+      this.auditLogs.unshift(entry);
+      if (this.auditLogs.length > 100) this.auditLogs = this.auditLogs.slice(0, 100);
+      this.persistBar();
+    },
+
+    speak: function(text) {
+      if (!this.voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        var voices = window.speechSynthesis.getVoices();
+        var targetLang = (this.currentLang === 'pt') ? (this.voiceAccent || 'pt-PT') : (this.currentLang === 'en' ? 'en-US' : (this.currentLang === 'es' ? 'es-ES' : (this.currentLang === 'fr' ? 'fr-FR' : 'pt-PT')));
+        u.lang = targetLang;
+
+        var matchingVoices = voices.filter(function(v) {
+          return v.lang && (v.lang.toLowerCase().replace('_', '-') === targetLang.toLowerCase() || v.lang.toLowerCase().startsWith(targetLang.slice(0, 2)));
+        });
+        if (matchingVoices.length === 0) matchingVoices = voices;
+
+        if (this.voiceGender === 'masculina') {
+          var maleVoice = matchingVoices.find(function(v) {
+            var n = v.name.toLowerCase();
+            return n.includes('male') || n.includes('masculin') || n.includes('duarte') || n.includes('david') || n.includes('cristiano') || n.includes('jorge') || n.includes('helder') || n.includes('ricardo') || n.includes('antonio') || n.includes('homem') || n.includes('guy');
+          });
+          if (maleVoice) {
+            u.voice = maleVoice;
+          } else if (matchingVoices.length > 1) {
+            u.voice = matchingVoices[1];
+          } else if (matchingVoices.length > 0) {
+            u.voice = matchingVoices[0];
+          }
+          u.pitch = 0.72;
+          u.rate = 0.95;
+        } else {
+          var femaleVoice = matchingVoices.find(function(v) {
+            var n = v.name.toLowerCase();
+            return n.includes('female') || n.includes('feminin') || n.includes('raquel') || n.includes('joana') || n.includes('catarina') || n.includes('maria') || n.includes('zira') || n.includes('helena') || n.includes('mulher') || n.includes('francisca');
+          });
+          if (femaleVoice) {
+            u.voice = femaleVoice;
+          } else if (matchingVoices.length > 0) {
+            u.voice = matchingVoices[0];
+          }
+          u.pitch = 1.25;
+          u.rate = 1.0;
+        }
+        window.speechSynthesis.speak(u);
+      } catch(e) {}
+    },
+
+    toggleVoiceGender: function() {
+      this.voiceGender = this.voiceGender === 'feminina' ? 'masculina' : 'feminina';
+      localStorage.setItem('bp_voice_gender', this.voiceGender);
+      this.speak(this.voiceGender === 'masculina' ? 'Voz masculina ativada.' : 'Voz feminina ativada.');
+      this.toast(this.voiceGender === 'masculina' ? 'Voz Masculina ativada.' : 'Voz Feminina ativada.');
+    },
+
+    // Autenticação Unificada e Instantânea (Admin e Funcionários entram imediatamente)
+    login: function() {
+      var rawUn = (this.loginUsername || '').trim();
+      var un = rawUn.toLowerCase();
+      var pw = (this.loginSenha || '').trim();
+      this.loginError = '';
+      
+      if (!un || !pw) {
+        this.loginError = 'Por favor, indique o utilizador e a senha.';
+        this.toast('Por favor, indique o utilizador e a senha.', 'error');
+        return;
+      }
+
+      var self = this;
+      var isLoggingIn = false;
+
+      var proceedWithAccount = function(acc) {
+        if (isLoggingIn) return;
+        
+        if (!acc.active) {
+          self.loginError = 'Esta conta está temporariamente desativada.';
+          self.toast('Esta conta está desativada.', 'error');
+          return;
+        }
+        
+        // Comparação de credenciais insensível a maiúsculas/minúsculas para códigos
+        var matchSenha = (acc.senha && acc.senha === pw);
+        var matchSenhaUpper = (acc.senha && acc.senha.toUpperCase() === pw.toUpperCase());
+        var matchCode = (acc.accessCode && acc.accessCode.toUpperCase() === pw.toUpperCase());
+        
+        if (!matchSenha && !matchSenhaUpper && !matchCode) {
+          self.loginError = 'Senha ou código incorreto.';
+          self.toast('Senha ou código incorreto.', 'error');
+          return;
+        }
+
+        // Auto-ativação instantânea se for o primeiro acesso de funcionário
+        if (acc.role === 'employee' && !acc.activated) {
+          acc.activated = true;
+          acc.senha = acc.senha || acc.accessCode;
+          var db = self.getDb();
+          if (db) {
+            db.collection('accounts').doc(un).update({ activated: true, senha: acc.senha }).catch(function(){});
+          }
+        }
+
+        isLoggingIn = true;
+        self.currentUser = sanitize(acc);
+        self.currentBarId = acc.barId;
+        localStorage.setItem('bp_saas_sess', JSON.stringify({ user: self.currentUser, barId: acc.barId }));
+        localStorage.setItem('bp_acc_' + un, JSON.stringify(self.currentUser));
+        self.isCloudLoaded = false;
+        self.listenBar(acc.barId);
+        self.view = 'dashboard';
+        self.ensureDay(self.todayStr());
+        self.toast('Olá ' + (acc.nome ? acc.nome.split(' ')[0] : un) + ', seja bem-vindo!');
+      };
+
+      // 1. Verificação Instantânea em Cache Local (0ms)
+      var localAcc = localStorage.getItem('bp_acc_' + un);
+      if (!localAcc) {
+        var sess = localStorage.getItem('bp_saas_sess');
+        if (sess) {
+          try {
+            var s = JSON.parse(sess);
+            if (s && s.user && (s.user.username.toLowerCase() === un || (s.user.nome && s.user.nome.toLowerCase() === un))) {
+              localAcc = JSON.stringify(s.user);
+            }
+          } catch(e) {}
+        }
+      }
+
+      if (localAcc) {
+        try {
+          var parsed = JSON.parse(localAcc);
+          proceedWithAccount(parsed);
+          if (isLoggingIn) return;
+        } catch(e) {}
+      }
+
+      // 2. Consulta Direta ao Firestore
+      var db = this.getDb();
+      if (!db) {
+        if (!isLoggingIn) {
+          this.loginError = 'Utilizador não encontrado.';
+          this.toast('Utilizador não encontrado.', 'error');
+        }
+        return;
+      }
+
+      db.collection('accounts').doc(un).get().then(function(doc) {
+        if (doc.exists) {
+          var acc = doc.data();
+          localStorage.setItem('bp_acc_' + un, JSON.stringify(sanitize(acc)));
+          proceedWithAccount(acc);
+        } else {
+          db.collection('accounts').where('username', '==', un).get().then(function(snap) {
+            if (!snap.empty) {
+              var acc2 = snap.docs[0].data();
+              localStorage.setItem('bp_acc_' + un, JSON.stringify(sanitize(acc2)));
+              proceedWithAccount(acc2);
+            } else {
+              if (!isLoggingIn) {
+                self.loginError = 'Utilizador não encontrado.';
+                self.toast('Utilizador não encontrado.', 'error');
+              }
+            }
+          }).catch(function() {
+            if (!isLoggingIn) {
+              self.loginError = 'Utilizador não encontrado.';
+              self.toast('Utilizador não encontrado.', 'error');
+            }
+          });
+        }
+      }).catch(function(err) {
+        console.warn('Login erro:', err);
+        if (!isLoggingIn) {
+          self.loginError = 'Erro ao entrar. Verifique as credenciais.';
+          self.toast('Erro ao entrar. Verifique os dados.', 'error');
+        }
+      });
+    },
+
+    signupAdmin: function() {
+      var nome = (this.suNome || '').trim();
+      var un = (this.suUsername || '').trim().toLowerCase();
+      var pw = (this.suSenha || '').trim();
+      var barName = (this.suBarName || '').trim() || 'BAR PULMÃO';
+      this.signupError = '';
+      if (!nome || !un || !pw) { 
+        this.signupError = 'Por favor, preencha todos os campos.'; 
+        this.toast('Preencha todos os campos.', 'error');
+        return; 
+      }
+      if (pw.length < 3) { 
+        this.signupError = 'A senha deve ter pelo menos 3 caracteres.'; 
+        this.toast('Senha muito curta.', 'error');
+        return; 
+      }
+
+      var db = this.getDb();
+      var self = this;
+      var barId = 'bar_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      var accData = sanitize({
+        username: un,
+        nome: nome,
+        senha: pw,
+        role: 'admin',
+        barId: barId,
+        active: true,
+        activated: true,
+        createdAt: Date.now()
+      });
+      var initialAudit = sanitize([
+        { id: 'aud_' + Date.now(), userName: nome, action: 'Registo Inicial', details: 'Administrador ' + nome + ' criou o bar ' + barName, timestamp: Date.now() }
+      ]);
+      var barData = sanitize({
+        barId: barId,
+        ownerUsername: un,
+        settings: { barName: barName, tagline: 'Gestão simples. Controle total.', horaEntrada: '08:00', horaSaida: '17:00', lateWarningEnabled: true, stockMinimoPadrao: 10 },
+        categories: self.categories,
+        employees: [],
+        products: self.defaultCatalog(),
+        daily: {},
+        attendance: [],
+        notifications: [{ id: 'notif_1', title: 'Boas-vindas ao ' + barName, message: 'O seu sistema está pronto a utilizar.', createdAt: Date.now(), read: false }],
+        auditLogs: initialAudit
+      });
+
+      self.currentUser = accData;
+      self.currentBarId = barId;
+      self.employees = [];
+      self.products = self.defaultCatalog();
+      self.daily = {};
+      self.attendance = [];
+      self.notifications = [{ id: 'notif_1', title: 'Boas-vindas ao ' + barName, message: 'O seu sistema está pronto a utilizar.', createdAt: Date.now(), read: false }];
+      self.auditLogs = initialAudit;
+      self.isCloudLoaded = true;
+      localStorage.setItem('bp_saas_sess', JSON.stringify({ user: accData, barId: barId }));
+      localStorage.setItem('bp_acc_' + un, JSON.stringify(accData));
+      localStorage.setItem('bp_cache_' + barId, JSON.stringify(barData));
+      self.suNome = ''; self.suUsername = ''; self.suSenha = '';
+      self.showSignup = false;
+      self.view = 'dashboard';
+      self.ensureDay(self.todayStr());
+      self.toast('Conta de Administrador criada com sucesso!');
+
+      if (db) {
+        var batch = db.batch();
+        batch.set(db.collection('accounts').doc(un), accData);
+        batch.set(db.collection('bars').doc(barId), barData);
+        batch.commit().catch(function(err) {
+          console.warn('Sync avisos:', err);
+        });
+      }
+    },
+
+    activateAccount: function() {
+      var un = (this.acUsername || '').trim().toLowerCase();
+      var code = (this.acCode || '').trim().toUpperCase();
+      this.activateError = '';
+      if (!un || !code) { 
+        this.activateError = 'Preencha o seu utilizador e código de acesso.'; 
+        this.toast('Preencha o utilizador e o código.', 'error');
+        return; 
+      }
+
+      var db = this.getDb();
+      var self = this;
+
+      var proceedActivation = function(acc) {
+        if (acc.role !== 'employee') {
+          self.activateError = 'Esta conta é de Administrador. Entre com a sua senha.';
+          self.toast('Esta conta é de Administrador.', 'error');
+          return;
+        }
+        if (acc.accessCode !== code && acc.accessCode.toUpperCase() !== code && acc.senha !== code) {
+          self.activateError = 'Código de primeiro acesso incorreto.';
+          self.toast('Código de primeiro acesso incorreto.', 'error');
+          return;
+        }
+        acc.activated = true;
+        acc.senha = code;
+        self.currentUser = sanitize(acc);
+        self.currentBarId = acc.barId;
+        self.isCloudLoaded = false;
+        localStorage.setItem('bp_saas_sess', JSON.stringify({ user: self.currentUser, barId: acc.barId }));
+        localStorage.setItem('bp_acc_' + un, JSON.stringify(self.currentUser));
+        self.listenBar(acc.barId);
+        self.acUsername = ''; self.acCode = '';
+        self.showActivate = false;
+        self.view = 'dashboard';
+        self.ensureDay(self.todayStr());
+        self.toast('Acesso confirmado com sucesso!');
+
+        if (db) {
+          db.collection('accounts').doc(un).update({ activated: true, senha: code }).catch(function(){});
+        }
+      };
+
+      if (db) {
+        db.collection('accounts').doc(un).get().then(function(doc) {
+          if (doc.exists) {
+            proceedActivation(doc.data());
+          } else {
+            self.activateError = 'Utilizador não encontrado.';
+            self.toast('Utilizador não encontrado.', 'error');
+          }
+        }).catch(function() {
+          var cached = localStorage.getItem('bp_acc_' + un);
+          if (cached) {
+            proceedActivation(JSON.parse(cached));
+          } else {
+            self.activateError = 'Erro ao confirmar código.';
+            self.toast('Erro ao confirmar código.', 'error');
+          }
+        });
+      } else {
+        var cached = localStorage.getItem('bp_acc_' + un);
+        if (cached) {
+          proceedActivation(JSON.parse(cached));
+        } else {
+          self.activateError = 'Utilizador não encontrado.';
+          self.toast('Utilizador não encontrado.', 'error');
+        }
+      }
+    },
+
+    logout: function() {
+      this.currentUser = null;
+      this.currentBarId = '';
+      this.isCloudLoaded = false;
+      localStorage.removeItem('bp_saas_sess');
+      this.loginUsername = '';
+      this.loginSenha = '';
+      this.view = 'dashboard';
+    },
+
+    addUser: function() {
+      if (!this.newUserNome.trim() || !this.newUserUsername.trim()) {
+        this.toast('Por favor, indique o nome e o utilizador.', 'error');
+        return;
+      }
+      var un = this.newUserUsername.trim().toLowerCase();
+      var code = 'BP-' + Math.floor(1000 + Math.random() * 9000);
+      var accData = sanitize({
+        username: un,
+        nome: this.newUserNome.trim(),
+        telefone: this.newUserTelefone.trim(),
+        role: 'employee',
+        barId: this.currentBarId,
+        accessCode: code,
+        senha: code,
+        active: true,
+        activated: true,
+        createdAt: Date.now()
+      });
+
+      this.employees.push({
+        id: 'emp_' + un,
+        nome: this.newUserNome.trim(),
+        username: un,
+        telefone: this.newUserTelefone.trim(),
+        role: 'employee',
+        employeeId: 'emp_' + un,
+        accessCode: code,
+        senha: code,
+        active: true,
+        activated: true
+      });
+      this.lastGeneratedCode = code;
+      this.lastGeneratedUsername = un;
+      this.logAudit('Funcionário registado', this.newUserNome.trim() + ' (@' + un + ')');
+      this.newUserNome = ''; this.newUserUsername = ''; this.newUserTelefone = '';
+      this.persistBar();
+      this.toast('Funcionário registado com sucesso! Código: ' + code);
+
+      localStorage.setItem('bp_acc_' + un, JSON.stringify(accData));
+      var db = this.getDb();
+      if (db) {
+        db.collection('accounts').doc(un).set(accData).catch(function(err){
+          console.warn('Sync aviso:', err);
+        });
+      }
+    },
+
+    deleteUser: function(u) {
+      var self = this;
+      this.confirm('Deseja remover o funcionário ' + u.nome + '?', function() {
+        self.employees = self.employees.filter(function(x) { return x.username !== u.username; });
+        self.logAudit('Funcionário removido', u.nome + ' (@' + u.username + ')');
+        self.persistBar();
+        var db = self.getDb();
+        if (db && u.username) {
+          db.collection('accounts').doc(u.username.toLowerCase()).delete().catch(function(){});
+        }
+        self.toast('Funcionário removido com sucesso.');
+      });
+    },
+
+    editUser: function(u) {
+      this.editingUser = u;
+      this.editUserNome = u.nome;
+      this.editUserUsername = u.username || '';
+      this.editUserCode = u.accessCode || u.senha || '';
+      this.editUserPhone = u.telefone || '';
+    },
+
+    saveUserEdit: function() {
+      if (!this.editUserNome.trim()) { this.toast('Indique o nome.', 'error'); return; }
+      this.editingUser.nome = this.editUserNome.trim();
+      this.editingUser.telefone = this.editUserPhone.trim();
+      if (this.editUserCode.trim()) {
+        this.editingUser.accessCode = this.editUserCode.trim().toUpperCase();
+        this.editingUser.senha = this.editUserCode.trim().toUpperCase();
+        var db = this.getDb();
+        if (db && this.editingUser.username) {
+          db.collection('accounts').doc(this.editingUser.username.toLowerCase()).update({
+            accessCode: this.editUserCode.trim().toUpperCase(),
+            senha: this.editUserCode.trim().toUpperCase()
+          }).catch(function(){});
+        }
+      }
+      this.logAudit('Dados de funcionário alterados', this.editingUser.nome);
+      this.persistBar();
+      this.editingUser = null;
+      this.toast('Dados atualizados com sucesso.');
+    },
+
+    shareUserCredentials: function(u, channel) {
+      var text = 'Olá ' + u.nome + ', segue o seu acesso ao ' + this.settings.barName + ':\n\n👤 Utilizador: ' + u.username + '\n🔑 Código de Acesso: ' + (u.accessCode || u.senha || '—') + '\n\nAceda em ' + window.location.href.split('#')[0].split('?')[0];
+      var phoneDigits = (u.telefone || '').replace(/\D/g, '');
+      if (channel === 'whatsapp') {
+        window.open('https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(text), '_blank');
+      } else if (channel === 'copy') {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text);
+          this.toast('Acesso copiado com sucesso!');
+        }
+      }
+    },
+
+    toggleUserActive: function(u) {
+      var self = this;
+      this.confirm((u.active ? 'Desativar' : 'Ativar') + ' o acesso de ' + u.nome + '?', function() {
+        u.active = !u.active;
+        self.logAudit(u.active ? 'Acesso ativado' : 'Acesso desativado', u.nome);
+        self.persistBar();
+        var db = self.getDb();
+        if (db && u.username) {
+          db.collection('accounts').doc(u.username.toLowerCase()).update({ active: u.active }).catch(function(){});
+        }
+      });
+    },
+
+    addCustomCategory: function() {
+      var name = this.newCategoryInput.trim();
+      if (!name) {
+        this.toast('Por favor, digite o nome da nova categoria.', 'error');
+        return;
+      }
+      if (!this.categories.includes(name)) {
+        this.categories.push(name);
+        this.persistBar();
+      }
+      this.newProdCategory = name;
+      this.newCategoryInput = '';
+      this.showNewCategoryModal = false;
+      this.toast('Categoria "' + name + '" adicionada com sucesso!');
+    },
+
+    activeProducts: function() { return this.products.filter(function(p) { return p.active && p.status === 'active'; }); },
+    pendingProducts: function() { return this.products.filter(function(p) { return p.active && p.status === 'pending'; }); },
+
+    addProduct: function() {
+      if (!this.newProdName.trim()) { this.toast('Indique o nome do produto.', 'error'); return; }
+      var adminPrice = this.isAdmin() && this.newProdPrice !== '' ? parseFloat(this.newProdPrice) : null;
+      var hasPrice = adminPrice !== null && !isNaN(adminPrice) && adminPrice >= 0;
+      var p = {
+        id: 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        name: this.newProdName.trim(),
+        category: this.newProdCategory,
+        price: hasPrice ? adminPrice : null,
+        stockMinimo: (this.isAdmin() && this.newProdStockMin !== '') ? (parseInt(this.newProdStockMin) || 10) : (Number(this.settings.stockMinimoPadrao) || 10),
+        active: true,
+        status: hasPrice ? 'active' : 'pending',
+        createdBy: this.currentUser ? this.currentUser.nome : '',
+        createdAt: Date.now()
+      };
+      this.products.push(p);
+      if (this.newProdQtyInicial && Number(this.newProdQtyInicial) > 0) {
+        this.ensureDay(this.todayStr());
+        this.daily[this.todayStr()].records[p.id] = { stockInicial: Number(this.newProdQtyInicial), entradas: [], remanescente: null, rounds: [] };
+      }
+      this.logAudit('Produto registado', p.name + ' (' + (hasPrice ? (p.price + ' MT') : 'Sem preço') + ')');
+      this.newProdName = ''; this.newProdQtyInicial = ''; this.newProdPrice = ''; this.newProdStockMin = '';
+      this.persistBar();
+      this.toast('Produto adicionado com sucesso.');
+    },
+
+    deactivateProduct: function(p) {
+      var self = this;
+      this.confirm('Remover o produto "' + p.name + '"?', function() {
+        p.active = false;
+        self.logAudit('Produto removido', p.name);
+        self.persistBar();
+        self.toast('Produto removido.');
+      });
+    },
+
+    // Edição Completa de Produtos (Cartão Sobreposto Pré-preenchido)
+    configureProduct: function(p) {
+      this.editingProduct = p;
+      this.editProdName = p.name || '';
+      this.editProdCategory = p.category || 'Cerveja';
+      this.editPrice = (p.price !== null && p.price !== undefined) ? p.price : '';
+      this.editStockMin = p.stockMinimo || 10;
+    },
+
+    saveProductConfig: function() {
+      if (!this.editProdName.trim()) {
+        this.toast('Por favor, indique o nome do produto.', 'error');
+        return;
+      }
+      var price = parseFloat(this.editPrice);
+      var min = parseInt(this.editStockMin);
+      if (isNaN(price) || price < 0) { this.toast('Por favor, indique um preço válido.', 'error'); return; }
+      
+      this.editingProduct.name = this.editProdName.trim();
+      this.editingProduct.category = this.editProdCategory;
+      this.editingProduct.price = price;
+      this.editingProduct.stockMinimo = isNaN(min) ? 10 : min;
+      this.editingProduct.status = 'active';
+      this.logAudit('Produto alterado', this.editingProduct.name + ' (' + price + ' MT)');
+      this.persistBar();
+      this.toast('Produto atualizado com sucesso.');
+      this.editingProduct = null;
+    },
+
+    ensureDay: function(date) {
+      if (!this.daily[date]) this.daily[date] = { status: 'open', openedAt: Date.now(), closedAt: null, closedBy: null, records: {} };
+      var self = this;
+      this.activeProducts().forEach(function(p) {
+        if (!self.daily[date].records[p.id]) {
+          self.daily[date].records[p.id] = { stockInicial: self.prevRemanescente(p.id, date), entradas: [], remanescente: null, rounds: [] };
+        }
+      });
+    },
+
+    prevRemanescente: function(productId, date) {
+      var self = this;
+      var dates = Object.keys(this.daily).filter(function(d) { return d < date; }).sort().reverse();
+      for (var i = 0; i < dates.length; i++) {
+        var dKey = dates[i];
+        if (self.daily[dKey] && self.daily[dKey].records && self.daily[dKey].records[productId]) {
+          var rec = self.daily[dKey].records[productId];
+          if (rec.remanescente !== null && rec.remanescente !== undefined && rec.remanescente !== '') {
+            return Number(rec.remanescente) || 0;
+          }
+          // Se não preencheu remanescente, transita o stock disponível que sobrou do dia anterior
+          var disp = (Number(rec.stockInicial) || 0) + (rec.entradas ? rec.entradas.reduce(function(s, e) { return s + (Number(e.qty) || 0); }, 0) : 0);
+          if (disp > 0) return disp;
+        }
+      }
+      return 0;
+    },
+
+    dayRecord: function(date) { this.ensureDay(date); return this.daily[date]; },
+    recordFor: function(productId, date) { this.ensureDay(date); return this.daily[date].records[productId] || { stockInicial: 0, entradas: [], remanescente: null, rounds: [] }; },
+    entradaTotal: function(rec) {
+      if (!rec || !rec.entradas) return 0;
+      return rec.entradas.reduce(function(s, e) { return s + (Number(e.qty) || 0); }, 0);
+    },
+    disponivel: function(rec) { return (Number(rec.stockInicial) || 0) + this.entradaTotal(rec); },
+    saida: function(rec) { return (rec.remanescente === null || rec.remanescente === undefined) ? null : this.disponivel(rec) - rec.remanescente; },
+    totalVendido: function(rec, product) { var s = this.saida(rec); return (s === null || !product.price) ? null : s * product.price; },
+
+    startEditStockIni: function(productId) {
+      var rec = this.recordFor(productId, this.selectedDate);
+      this.stockIniInputs[productId] = rec.stockInicial !== undefined ? rec.stockInicial : 0;
+      this.editingStockIni[productId] = true;
+    },
+
+    saveStockIni: function(productId) {
+      var rec = this.recordFor(productId, this.selectedDate);
+      var val = parseFloat(this.stockIniInputs[productId]);
+      if (isNaN(val) || val < 0) { this.toast('Quantidade inicial inválida.', 'error'); return; }
+      rec.stockInicial = val;
+      this.editingStockIni[productId] = false;
+      var p = this.products.find(function(x) { return x.id === productId; });
+      this.logAudit('Stock inicial editado', (p ? p.name : productId) + ' -> ' + val);
+      this.persistBar();
+      this.toast('Stock inicial atualizado.');
+    },
+
+    startEditEntrada: function(productId) {
+      var rec = this.recordFor(productId, this.selectedDate);
+      this.entradaEditInputs[productId] = this.entradaTotal(rec);
+      this.editingEntrada[productId] = true;
+    },
+
+    saveEditEntrada: function(productId) {
+      var rec = this.recordFor(productId, this.selectedDate);
+      var val = parseFloat(this.entradaEditInputs[productId]);
+      if (isNaN(val) || val < 0) { this.toast('Quantidade de entrada inválida.', 'error'); return; }
+      rec.entradas = [{ qty: val, ts: Date.now(), by: this.currentUser ? this.currentUser.nome : '' }];
+      this.editingEntrada[productId] = false;
+      var p = this.products.find(function(x) { return x.id === productId; });
+      this.logAudit('Entrada editada', (p ? p.name : productId) + ': ' + val);
+      this.persistBar();
+      this.toast('Entrada atualizada com sucesso.');
+    },
+
+    addEntrada: function(productId) {
+      var date = this.selectedDate;
+      var qty = parseFloat(this.entradaInputs[productId]);
+      if (!qty || qty <= 0) { this.toast('Indique uma quantidade válida.', 'error'); return; }
+      var rec = this.recordFor(productId, date);
+      rec.entradas.push({ qty: qty, ts: Date.now(), by: this.currentUser ? this.currentUser.nome : '' });
+      var p = this.products.find(function(x) { return x.id === productId; });
+      this.logAudit('Entrada de produto', (p ? p.name : productId) + ' +' + qty + ' unidades');
+      this.entradaInputs[productId] = '';
+      this.persistBar();
+      this.toast('Entrada registada com sucesso.');
+    },
+
+    startEditRem: function(productId) {
+      var rec = this.recordFor(productId, this.selectedDate);
+      this.remInputs[productId] = rec.remanescente !== null && rec.remanescente !== undefined ? rec.remanescente : '';
+      this.editingRem[productId] = true;
+    },
+
+    cancelEditRem: function(productId) {
+      delete this.remInputs[productId];
+      this.editingRem[productId] = false;
+    },
+
+    saveRemanescente: function(productId) {
+      var date = this.selectedDate;
+      var rec = this.recordFor(productId, date);
+      var raw = this.remInputs[productId];
+      var val = parseFloat(raw);
+      if (raw === undefined || raw === '' || isNaN(val) || val < 0) { this.toast('Por favor, indique um valor válido.', 'error'); return; }
+      var disp = this.disponivel(rec);
+      if (val > disp) { this.toast('O valor que sobrou não pode ser maior do que o disponível.', 'error'); return; }
+      rec.remanescente = val;
+      var p = this.products.find(function(x) { return x.id === productId; });
+      this.logAudit('Remanescente registado', (p ? p.name : productId) + ': ' + val);
+      delete this.remInputs[productId];
+      this.editingRem[productId] = false;
+      this.persistBar();
+      this.toast('Registo guardado com sucesso.');
+    },
+
+    aplicarRemanescenteComoInicial: function(date) {
+      var self = this;
+      this.confirm('Deseja transferir o que sobrou (remanescente) para o Stock Inicial e limpar o remanescente atual para iniciar a nova contagem?', function() {
+        var day = self.dayRecord(date);
+        var alterados = 0;
+        self.activeProducts().forEach(function(p) {
+          var rec = day.records[p.id];
+          if (rec && rec.remanescente !== null && rec.remanescente !== undefined) {
+            rec.stockInicial = rec.remanescente;
+            rec.remanescente = null;
+            rec.entradas = [];
+            delete self.remInputs[p.id];
+            delete self.entradaInputs[p.id];
+            self.editingRem[p.id] = false;
+            self.editingStockIni[p.id] = false;
+            alterados++;
+          }
+        });
+        self.logAudit('Remanescente transferido', 'Stock inicial atualizado para ' + alterados + ' produtos');
+        self.persistBar();
+        self.toast('Valores transferidos para o Stock Inicial com sucesso!');
+      });
+    },
+
+    closeMyList: function() {
+      var date = this.selectedDate;
+      var day = this.dayRecord(date);
+      var any = false;
+      var self = this;
+      this.activeProducts().forEach(function(p) {
+        var rec = day.records[p.id];
+        if (rec && rec.remanescente !== null && rec.remanescente !== undefined) {
+          any = true;
+          var s = self.saida(rec);
+          if (!rec.rounds) rec.rounds = [];
+          rec.rounds.push({
+            stockInicial: rec.stockInicial,
+            entradaTotal: self.entradaTotal(rec),
+            remanescente: rec.remanescente,
+            saida: s,
+            total: p.price ? s * p.price : 0,
+            closedBy: self.currentUser.nome,
+            closedAt: Date.now()
+          });
+        }
+      });
+      if (!any) { this.toast('Indique o que sobrou antes de fechar o turno.', 'error'); return; }
+      this.logAudit('Turno concluído', self.userNome() + ' fechou o seu turno');
+      this.persistBar();
+      this.toast('Turno concluído com sucesso. Os totais de vendas foram mantidos.');
+    },
+
+    zerarPlanilha: function(date) {
+      var self = this;
+      this.confirm('Deseja limpar todos os registos do dia de hoje e recomeçar do zero?', function() {
+        var day = self.dayRecord(date);
+        self.activeProducts().forEach(function(p) {
+          day.records[p.id] = { stockInicial: 0, entradas: [], remanescente: null, rounds: [] };
+          delete self.remInputs[p.id];
+          delete self.entradaInputs[p.id];
+          delete self.entradaEditInputs[p.id];
+          self.editingRem[p.id] = false;
+          self.editingStockIni[p.id] = false;
+          self.editingEntrada[p.id] = false;
+        });
+        self.logAudit('Tabela reiniciada', 'Dia ' + date + ' zerado');
+        self.persistBar();
+        self.toast('Tabela de hoje reiniciada.');
+      });
+    },
+
+    dayTotals: function(date) {
+      var day = this.dayRecord(date);
+      var totalUnidades = 0, totalVendas = 0;
+      var self = this;
+      this.activeProducts().forEach(function(p) {
+        var rec = day.records[p.id];
+        if (rec) {
+          (rec.rounds || []).forEach(function(r) { totalUnidades += r.saida; totalVendas += r.total; });
+          var s = self.saida(rec);
+          if (s !== null) { totalUnidades += s; totalVendas += (p.price ? s * p.price : 0); }
+        }
+      });
+      return { totalUnidades: totalUnidades, totalVendas: totalVendas };
+    },
+
+    closeDay: function(date) {
+      var self = this;
+      this.confirm('Confirmar o encerramento do dia?', function() {
+        var day = self.dayRecord(date);
+        day.status = 'closed';
+        day.closedAt = Date.now();
+        day.closedBy = self.currentUser ? self.currentUser.nome : '';
+        self.logAudit('Encerramento do dia', 'Dia ' + date + ' fechado');
+        self.persistBar();
+        self.toast('Dia encerrado com sucesso.');
+      });
+    },
+
+    reopenDay: function(date) {
+      var self = this;
+      this.confirm('Deseja reabrir este dia?', function() {
+        var day = self.dayRecord(date);
+        day.status = 'open';
+        self.logAudit('Reabertura de dia', 'Dia ' + date + ' reaberto');
+        self.persistBar();
+        self.toast('Dia reaberto.');
+      });
+    },
+
+    triggerDailyPDFDownload: function(date) {
+      window.downloadDailyPDF(
+        date,
+        this.settings.barName,
+        this.userNome(),
+        this.activeProducts(),
+        this.recordFor.bind(this),
+        this.entradaTotal.bind(this),
+        this.disponivel.bind(this),
+        this.saida.bind(this),
+        this.totalVendido.bind(this),
+        this.dayTotals.bind(this),
+        this.fmtMT.bind(this)
+      );
+      this.logAudit('Relatório transferido', 'PDF do dia ' + date);
+      this.toast('A descarregar o relatório em PDF...');
+    },
+
+    triggerReportPDFDownload: function() {
+      var rows = this.salesReportRows();
+      var totV = rows.reduce(function(s, r) { return s + (r.total || 0); }, 0);
+      var totU = rows.reduce(function(s, r) { return s + (r.saida || 0); }, 0);
+      var rangeStr = this.reportRange === 'custom' ? (this.reportStart + ' a ' + this.reportEnd) : this.reportRange;
+      window.downloadReportPDF(this.settings.barName, this.userNome(), rangeStr, rows, totV, totU, this.fmtMT.bind(this));
+      this.logAudit('Relatório transferido', 'PDF consolidado (' + rangeStr + ')');
+      this.toast('A descarregar o relatório em PDF...');
+    },
+
+    exportDailyExcel: function(date) {
+      var rows = [['RELATÓRIO DE CONTROLO DO DIA — ' + this.settings.barName], ['Data', date, 'Responsável', this.userNome()], [],
+        ['Produto', 'Preço', 'Inicial', 'Entrada', 'Disponível', 'Sobrou', 'Vendas', 'Total']];
+      var self = this;
+      this.activeProducts().forEach(function(p) {
+        var rec = self.recordFor(p.id, date);
+        rows.push([p.name, p.price || '', rec.stockInicial, self.entradaTotal(rec), self.disponivel(rec), self.safeVal(rec.remanescente, ''), self.safeVal(self.saida(rec), ''), self.safeVal(self.totalVendido(rec, p), '')]);
+      });
+      var t = this.dayTotals(date);
+      rows.push([]); rows.push(['Total de bebidas vendidas', t.totalUnidades]); rows.push(['Total arrecadado', t.totalVendas]);
+      var ws = XLSX.utils.aoa_to_sheet(rows);
+      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Controlo');
+      XLSX.writeFile(wb, 'Controlo_Diario_' + date + '.xlsx');
+      this.logAudit('Relatório transferido', 'Excel do dia ' + date);
+      this.toast('Ficheiro Excel descarregado.');
+    },
+
+    exportReportExcel: function() {
+      var rows = [['RELATÓRIO DE VENDAS — ' + this.settings.barName], [], ['Data', 'Produto', 'Vendidos', 'Preço', 'Total']];
+      this.salesReportRows().forEach(function(r) { rows.push([r.date, r.product, r.saida, r.price, r.total]); });
+      var ws = XLSX.utils.aoa_to_sheet(rows);
+      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Relatorio');
+      XLSX.writeFile(wb, 'Relatorio_Vendas.xlsx');
+      this.logAudit('Relatório transferido', 'Excel consolidado');
+      this.toast('Ficheiro Excel descarregado.');
+    },
+
+    employeesList: function() { return this.employees || []; },
+    totalFuncionariosCount: function() { return this.employeesList().length; },
+    attendanceToday: function(empId) { return this.attendance.find(function(a) { return a.employeeId === empId && a.date === this.todayStr() && !a.exitTime; }.bind(this)); },
+    presentesCount: function() {
+      var self = this;
+      return this.employeesList().filter(function(e) { return self.attendanceToday(e.username); }).length;
+    },
+    marcarEntrada: function() {
+      var emp = this.currentUser; var date = this.todayStr();
+      if (this.attendance.find(function(a) { return a.employeeId === emp.username && a.date === date && !a.exitTime; })) {
+        this.toast('A sua entrada já se encontra registada.', 'error'); return;
+      }
+      var time = this.nowTime();
+      this.attendance.push({ id: 'att_' + Date.now(), employeeId: emp.username, employeeName: emp.nome, date: date, entryTime: time, exitTime: null, workedMinutes: null });
+      this.logAudit('Presença', emp.nome + ' marcou entrada às ' + time);
+      this.persistBar();
+      this.toast('Entrada registada às ' + time + '. Bom trabalho!');
+    },
+    marcarSaida: function() {
+      var emp = this.currentUser; var date = this.todayStr();
+      var rec = this.attendance.find(function(a) { return a.employeeId === emp.username && a.date === date && !a.exitTime; });
+      if (!rec) { this.toast('Não tem nenhuma entrada em aberto hoje.', 'error'); return; }
+      var time = this.nowTime();
+      rec.exitTime = time;
+      rec.workedMinutes = this.diffMinutes(rec.entryTime, time);
+      this.logAudit('Presença', emp.nome + ' marcou saída às ' + time);
+      this.persistBar();
+      this.toast('Saída registada às ' + time + '. Até amanhã!');
+    },
+
+    stockTotalHoje: function() {
+      var self = this;
+      return this.activeProducts().reduce(function(s, p) { return s + self.disponivel(self.recordFor(p.id, self.todayStr())); }, 0);
+    },
+    stockBaixoCount: function() {
+      var self = this;
+      return this.activeProducts().filter(function(p) { var d = self.disponivel(self.recordFor(p.id, self.todayStr())); return d > 0 && d <= p.stockMinimo; }).length;
+    },
+    esgotadosCount: function() {
+      var self = this;
+      return this.activeProducts().filter(function(p) { return self.disponivel(self.recordFor(p.id, self.todayStr())) <= 0; }).length;
+    },
+    unreadCount: function() { return this.notifications.filter(function(n) { return !n.read; }).length; },
+    markRead: function(n) { n.read = true; this.persistBar(); },
+    markAllRead: function() { this.notifications.forEach(function(n) { n.read = true; }); this.persistBar(); },
+    reportDates: function() {
+      var today = this.todayStr();
+      if (this.reportRange === 'today') return [today];
+      if (this.reportRange === 'yesterday') { var d = new Date(today + 'T00:00:00'); d.setDate(d.getDate() - 1); return [this.toDateStr(d)]; }
+      if (this.reportRange === 'last7') { var arr = []; for (var i = 6; i >= 0; i--) { var d2 = new Date(today + 'T00:00:00'); d2.setDate(d2.getDate() - i); arr.push(this.toDateStr(d2)); } return arr; }
+      if (this.reportRange === 'month') { var parts = today.split('-'); return Object.keys(this.daily).filter(function(d) { return d.startsWith(parts[0] + '-' + parts[1]); }).sort(); }
+      return [today];
+    },
+    toDateStr: function(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
+    salesReportRows: function() {
+      var rows = [];
+      var self = this;
+      this.reportDates().forEach(function(date) {
+        if (!self.daily[date]) return;
+        self.activeProducts().forEach(function(p) {
+          var rec = self.daily[date].records[p.id];
+          if (rec && rec.remanescente !== null && rec.remanescente !== undefined) {
+            var s = self.saida(rec);
+            rows.push({ date: date, product: p.name, saida: s, price: p.price, total: p.price ? s * p.price : 0 });
+          }
+        });
+      });
+      return rows;
+    },
+    attendanceReportRows: function() {
+      var dates = this.reportDates();
+      return this.attendance.filter(function(a) { return dates.includes(a.date); });
+    },
+    toggleTheme: function() { this.darkMode = !this.darkMode; localStorage.setItem('bp_theme', this.darkMode ? 'dark' : 'light'); },
+    toast: function(msg, type) {
+      if (type === undefined) type = 'success';
+      var t = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), msg: msg, type: type };
+      this.toasts.push(t);
+      var self = this;
+      setTimeout(function() { self.toasts = self.toasts.filter(function(x) { return x.id !== t.id; }); }, 3800);
+      this.speak(msg);
+    },
+    confirm: function(message, onConfirm) { this.confirmDialog = { show: true, message: message, onConfirm: onConfirm }; },
+    doConfirm: function() { if (this.confirmDialog.onConfirm) this.confirmDialog.onConfirm(); this.confirmDialog.show = false; },
+    openProfile: function() {
+      this.profNome = this.currentUser ? this.currentUser.nome : '';
+      this.profTelefone = (this.currentUser && this.currentUser.telefone) ? this.currentUser.telefone : '';
+      this.profUsername = this.currentUser ? this.currentUser.username : '';
+      this.profSenha = '';
+      this.showProfile = true;
+    },
+    saveProfile: function() {
+      if (!this.profNome.trim()) { this.toast('Por favor, indique o seu nome.', 'error'); return; }
+      var self = this;
+      this.currentUser.nome = this.profNome.trim();
+      this.currentUser.telefone = this.profTelefone.trim();
+      var newPass = this.profSenha.trim();
+      if (newPass) {
+        if (newPass.length < 3) {
+          this.toast('A nova senha deve ter pelo menos 3 caracteres.', 'error');
+          return;
+        }
+        this.currentUser.senha = newPass;
+      }
+      if (this.currentUser.role === 'employee') {
+        for (var i = 0; i < this.employees.length; i++) {
+          if (this.employees[i].username.toLowerCase() === this.currentUser.username.toLowerCase()) {
+            this.employees[i].nome = this.currentUser.nome;
+            this.employees[i].telefone = this.currentUser.telefone;
+            if (newPass) this.employees[i].senha = newPass;
+          }
+        }
+      }
+      this.persistBar();
+      var un = this.currentUser.username.toLowerCase();
+      localStorage.setItem('bp_saas_sess', JSON.stringify({ user: this.currentUser, barId: this.currentBarId }));
+      localStorage.setItem('bp_acc_' + un, JSON.stringify(this.currentUser));
+      var db = this.getDb();
+      if (db && this.currentUser.username) {
+        var up = { nome: this.currentUser.nome, telefone: this.currentUser.telefone };
+        if (newPass) up.senha = newPass;
+        db.collection('accounts').doc(un).update(sanitize(up)).catch(function(){});
+      }
+      this.logAudit('Perfil atualizado', this.currentUser.nome + (newPass ? ' (alterou a senha)' : ''));
+      this.showProfile = false;
+      this.profSenha = '';
+      this.toast('Perfil atualizado com sucesso.');
+    },
+
+    forceSystemUpdate: function() {
+      this.toast('A atualizar o sistema...');
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          names.forEach(function(name) {
+            caches.delete(name);
+          });
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          registrations.forEach(function(reg) {
+            reg.update();
+          });
+        });
+      }
+      setTimeout(function() {
+        var cleanUrl = window.location.href.split('?')[0];
+        window.location.href = cleanUrl + '?v=' + Date.now();
+      }, 400);
+    }
+  };
+}
+</script>
+
+<!-- Alpine.js -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="app()" x-init="init()" :class="darkMode ? '' : 'light'" class="min-h-screen">
+
+
+<!-- BANNER FLUTUANTE DE INSTALAÇÃO NO TELEMÓVEL -->
+<div x-show="canInstallApp" x-cloak class="fixed bottom-16 sm:bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[95] max-w-sm mx-auto sm:mx-0 print:hidden">
+  <div class="card p-3.5 shadow-2xl flex items-center justify-between gap-3 border-2" style="border-color:#FFB300; background:rgba(30, 26, 22, 0.96); backdrop-filter:blur(12px)">
+    <div class="flex items-center gap-2.5">
+      <img src="assets/icon-192.png" class="w-10 h-10 rounded-lg shadow-md shrink-0 object-cover" alt="Bar Pulmão">
+      <div>
+        <p class="font-bold text-xs sm:text-sm brand-title-gold leading-tight">Instalar Bar Pulmão</p>
+        <p class="text-[10px] text-[var(--text-dim)]">Adicione ao ecrã inicial do telemóvel</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" class="btn btn-accent btn-sm !py-1 !px-2.5 text-xs font-bold shadow" @click="installPWA()">Instalar</button>
+      <button type="button" class="btn btn-ghost btn-sm !py-1 !px-1.5 text-xs opacity-70" @click="canInstallApp=false">✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- DICA DE INSTALAÇÃO IPHONE (iOS Safari) -->
+<div x-show="showIOSInstallTip" x-cloak class="fixed bottom-16 left-4 right-4 z-[95] max-w-sm mx-auto print:hidden">
+  <div class="card p-3.5 shadow-2xl flex items-start gap-3 border-2" style="border-color:#FFB300; background:rgba(30, 26, 22, 0.96)">
+    <span class="text-2xl shrink-0">📲</span>
+    <div class="flex-1">
+      <p class="font-bold text-xs brand-title-gold">Instalar no iPhone / iPad</p>
+      <p class="text-[11px] text-[var(--text-dim)] mt-0.5">Toque no botão de partilha <span class="font-bold text-white">⎋</span> do Safari e selecione <span class="font-bold text-[#FFB300]">"Adicionar ao Ecrã Principal"</span>.</p>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm !py-0.5 !px-1.5 text-xs" @click="showIOSInstallTip=false; localStorage.setItem('bp_ios_tip_closed', '1')">✕</button>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-[100] flex flex-col gap-2 max-w-sm mx-auto sm:mx-0 print:hidden">
+  <template x-for="t in toasts" :key="t.id">
+    <div class="card px-4 py-3 shadow-xl text-sm flex items-start gap-2"
+         :style="t.type==='error' ? 'border-color:var(--danger)' : 'border-color:var(--success)'">
+      <span x-text="t.type==='error' ? '⚠️' : '✅'"></span>
+      <span x-text="t.msg"></span>
+    </div>
+  </template>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div x-show="confirmDialog.show" x-cloak class="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4 print:hidden">
+  <div class="card p-6 max-w-sm w-full shadow-2xl" @click.outside="confirmDialog.show=false">
+    <p class="font-display text-lg mb-5" x-text="confirmDialog.message"></p>
+    <div class="flex gap-3 justify-end">
+      <button type="button" class="btn btn-ghost btn-sm" @click="confirmDialog.show=false">Cancelar</button>
+      <button type="button" class="btn btn-accent btn-sm" @click="doConfirm()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div x-show="showProfile" x-cloak class="fixed inset-0 z-[90] bg-black/70 flex items-center justify-center p-4 print:hidden">
+  <div class="card p-5 sm:p-6 max-w-sm w-full shadow-2xl" @click.outside="showProfile=false">
+    <div class="flex items-center justify-between mb-3">
+      <p class="font-display text-base sm:text-lg font-bold">O Meu Perfil</p>
+      <span class="badge badge-open text-[10px]" x-text="userRole()==='admin' ? 'Administrador' : 'Funcionário'"></span>
+    </div>
+    <p class="text-[11px] text-[var(--text-dim)] mb-4">Atualize o seu nome, telemóvel e defina a sua senha pessoal de acesso.</p>
+    <div class="space-y-3">
+      <div><label class="label block mb-1">Nome Completo</label><input type="text" class="input text-xs sm:text-sm" x-model="profNome"></div>
+      <div><label class="label block mb-1">Utilizador (Login)</label><input type="text" class="input text-xs sm:text-sm opacity-70 cursor-not-allowed" x-model="profUsername" disabled></div>
+      <div><label class="label block mb-1">Telemóvel (+258)</label><input type="text" class="input text-xs sm:text-sm" x-model="profTelefone" placeholder="+258 84 000 0000"></div>
+      <div>
+        <label class="label block mb-1">Definir Nova Senha Pessoal</label>
+        <input type="password" class="input text-xs sm:text-sm" x-model="profSenha" placeholder="Deixe em branco para manter atual">
+        <p class="text-[10px] text-[var(--text-dim)] mt-0.5">Ao definir uma nova senha, poderá usá-la em vez do código inicial.</p>
+      </div>
+    </div>
+    <div class="flex gap-2 justify-end mt-5">
+      <button type="button" class="btn btn-ghost btn-sm text-xs" @click="showProfile=false">Cancelar</button>
+      <button type="button" class="btn btn-accent btn-sm text-xs" @click="saveProfile()">Guardar Alterações</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT EMPLOYEE MODAL -->
+<div x-show="editingUser" x-cloak class="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4 print:hidden">
+  <div class="card p-6 max-w-sm w-full shadow-2xl" @click.outside="editingUser=null">
+    <p class="font-display text-lg mb-1">Editar Funcionário</p>
+    <p class="text-xs text-[var(--text-dim)] mb-4">Atualize os dados ou o código de acesso.</p>
+    <div class="space-y-3">
+      <div><label class="label block mb-1">Nome</label><input type="text" class="input" x-model="editUserNome"></div>
+      <div><label class="label block mb-1">Código de Acesso</label><input type="text" class="input font-mono uppercase" x-model="editUserCode" placeholder="BP-0000"></div>
+      <div><label class="label block mb-1">Telemóvel</label><input type="text" class="input" x-model="editUserPhone" placeholder="+258 84 000 0000"></div>
+    </div>
+    <div class="flex gap-2 justify-end mt-5">
+      <button type="button" class="btn btn-ghost btn-sm" @click="editingUser=null">Cancelar</button>
+      <button type="button" class="btn btn-accent btn-sm" @click="saveUserEdit()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PRODUCT MODAL (CARTÃO SOBREPOSTO PRÉ-PREENCHIDO) -->
+<div x-show="editingProduct" x-cloak class="fixed inset-0 z-[90] bg-black/70 flex items-center justify-center p-4 print:hidden">
+  <div class="card p-5 sm:p-6 max-w-sm w-full shadow-2xl" @click.outside="editingProduct=null">
+    <div class="flex items-center justify-between mb-3">
+      <p class="font-display text-base sm:text-lg font-bold">Editar Produto</p>
+      <span class="badge badge-open text-[10px]" x-text="editProdCategory"></span>
+    </div>
+    <p class="text-[11px] text-[var(--text-dim)] mb-4">Atualize o nome, categoria, preço de venda e stock mínimo.</p>
+    <div class="space-y-3">
+      <div>
+        <label class="label block mb-1">Nome do Produto</label>
+        <input type="text" class="input text-xs sm:text-sm" x-model="editProdName">
+      </div>
+      <div>
+        <label class="label block mb-1">Categoria</label>
+        <select class="input text-xs sm:text-sm" x-model="editProdCategory">
+          <template x-for="cat in categories" :key="cat">
+            <option :value="cat" x-text="cat"></option>
+          </template>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="label block mb-1">Preço (MT)</label>
+          <input type="number" min="0" class="input text-xs sm:text-sm" x-model="editPrice">
+        </div>
+        <div>
+          <label class="label block mb-1">Stock Mínimo</label>
+          <input type="number" min="0" class="input text-xs sm:text-sm" x-model="editStockMin">
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-2 justify-end mt-5">
+      <button type="button" class="btn btn-ghost btn-sm text-xs" @click="editingProduct=null">Cancelar</button>
+      <button type="button" class="btn btn-accent btn-sm text-xs font-bold" @click="saveProductConfig()">Guardar Alterações</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     1. TELA DE ENTRADA & LOGIN
+     ============================================================ -->
+<div x-show="!currentUser" x-cloak class="min-h-screen relative flex items-center justify-center px-4" :style="!currentUser ? 'display:flex !important' : 'display:none !important'">
+  <div class="absolute inset-0 -z-10">
+    <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=1800&q=80&auto=format&fit=crop" class="w-full h-full object-cover" alt="Bar">
+    <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(20,17,15,.55) 0%, rgba(20,17,15,.82) 60%, rgba(20,17,15,.97) 100%)"></div>
+  </div>
+
+  <div class="w-full max-w-md py-10 sm:py-16">
+    <div class="flex justify-between items-center mb-6">
+      <select class="input !w-auto !py-1 !px-2 text-xs font-bold backdrop-blur cursor-pointer" style="background:var(--surface-2); border-color:rgba(242,234,224,0.3);" x-model="currentLang" @change="changeLang($event.target.value)" title="Mudar Idioma">
+        <option value="pt">🌐 PT</option>
+        <option value="en">🌐 EN</option>
+        <option value="es">🌐 ES</option>
+        <option value="fr">🌐 FR</option>
+        <option value="cga">🌐 CGA</option>
+      </select>
+
+      <button type="button" class="btn btn-ghost btn-sm !px-2.5" style="color:#F2EAE0; border-color:rgba(242,234,224,.25)" @click="toggleTheme()">
+        <span class="w-[18px] h-[18px] block" x-html="darkMode ? getIcon('sun') : getIcon('moon')"></span>
+      </button>
+    </div>
+
+    <!-- Marca Dourada Radiante Permanente -->
+    <div class="text-center mb-6 sm:mb-8">
+      <div class="inline-flex items-center gap-2 mb-3">
+        <span class="stamp text-3xl sm:text-4xl" style="color:#FFB300; border-color:#FFB300">🍺</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl font-black tracking-tight brand-title-gold mb-2" x-text="settings.barName"></h1>
+      <div>
+        <p class="text-xs sm:text-sm font-display brand-tagline-capsule" x-text="t('tagline')"></p>
+      </div>
+    </div>
+
+    <!-- LOGIN CARD (Formulário Otimizado para Telemóvel e Computador) -->
+    <div class="card p-5 sm:p-6 backdrop-blur shadow-2xl" x-show="!showSignup && !showActivate">
+      <p class="label mb-3" x-text="t('entrar')"></p>
+      <form @submit.prevent="login()" class="space-y-3">
+        <div>
+          <label class="label block mb-1" x-text="t('utilizador')"></label>
+          <input type="text" class="input" x-model="loginUsername" placeholder="utilizador" autocapitalize="none" autocomplete="username" autocorrect="off" required>
+        </div>
+        <div>
+          <label class="label block mb-1" x-text="t('senha')"></label>
+          <input type="password" class="input" x-model="loginSenha" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <div x-show="loginError" class="p-2.5 rounded-lg text-xs font-semibold" style="background:rgba(217,97,79,0.15); border:1px solid rgba(217,97,79,0.3); color:var(--danger)">
+          <span x-text="loginError"></span>
+        </div>
+        <button type="submit" class="btn btn-accent w-full py-2.5 sm:py-3 text-sm font-bold shadow-lg" x-text="t('btnEntrar')"></button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t text-center space-y-2" style="border-color:var(--line)">
+        <button type="button" class="text-xs sm:text-sm font-semibold block w-full text-center hover:underline py-1" style="color:var(--accent-2)" @click="showSignup=true; showActivate=false; signupError=''" x-text="t('cadastrarAdmin')"></button>
+        <button type="button" class="text-xs sm:text-sm font-semibold block w-full text-center hover:underline py-1" style="color:var(--accent-2)" @click="showActivate=true; showSignup=false; activateError=''" x-text="t('primeiroAcesso')"></button>
+      </div>
+    </div>
+
+    <!-- SIGN-UP (ADMIN) -->
+    <div class="card p-5 sm:p-6 backdrop-blur shadow-2xl" x-show="showSignup" x-cloak>
+      <p class="label mb-3" x-text="t('cadastrarAdmin')"></p>
+      <form @submit.prevent="signupAdmin()" class="space-y-3">
+        <div><label class="label block mb-1" x-text="t('nomeBar')"></label><input type="text" class="input" x-model="suBarName" placeholder="ex: Bar Pulmão" required></div>
+        <div><label class="label block mb-1" x-text="t('nomeAdmin')"></label><input type="text" class="input" x-model="suNome" placeholder="O seu nome" required></div>
+        <div><label class="label block mb-1" x-text="t('utilizador')"></label><input type="text" class="input" x-model="suUsername" placeholder="ex: admin" autocapitalize="none" autocomplete="username" required></div>
+        <div><label class="label block mb-1" x-text="t('senha')"></label><input type="password" class="input" x-model="suSenha" placeholder="••••••••" autocomplete="new-password" required></div>
+        <div x-show="signupError" class="p-2.5 rounded-lg text-xs font-semibold" style="background:rgba(217,97,79,0.15); border:1px solid rgba(217,97,79,0.3); color:var(--danger)">
+          <span x-text="signupError"></span>
+        </div>
+        <button type="submit" class="btn btn-accent w-full py-2.5 sm:py-3 text-sm font-bold shadow-lg" x-text="t('btnCriarAdmin')"></button>
+        <button type="button" class="text-xs text-[var(--text-dim)] w-full text-center hover:text-[var(--accent-2)] py-1 block" @click="showSignup=false; signupError=''" x-text="t('voltarLogin')"></button>
+      </form>
+    </div>
+
+    <!-- ACTIVATE (EMPLOYEE CODE) -->
+    <div class="card p-5 sm:p-6 backdrop-blur shadow-2xl" x-show="showActivate" x-cloak>
+      <p class="label mb-3" x-text="t('primeiroAcesso')"></p>
+      <form @submit.prevent="activateAccount()" class="space-y-3">
+        <div><label class="label block mb-1" x-text="t('utilizador')"></label><input type="text" class="input" x-model="acUsername" placeholder="ex: bila" autocapitalize="none" autocomplete="username" required></div>
+        <div><label class="label block mb-1">Código de primeiro acesso</label><input type="text" class="input font-mono uppercase" x-model="acCode" placeholder="BP-0000" autocapitalize="characters" required></div>
+        <div x-show="activateError" class="p-2.5 rounded-lg text-xs font-semibold" style="background:rgba(217,97,79,0.15); border:1px solid rgba(217,97,79,0.3); color:var(--danger)">
+          <span x-text="activateError"></span>
+        </div>
+        <button type="submit" class="btn btn-accent w-full py-2.5 sm:py-3 text-sm font-bold shadow-lg" x-text="t('btnAtivar')"></button>
+        <button type="button" class="text-xs text-[var(--text-dim)] w-full text-center hover:text-[var(--accent-2)] py-1 block" @click="showActivate=false; activateError=''" x-text="t('voltarLogin')"></button>
+      </form>
+    </div>
+
+    <!-- Assinatura Oficial Bilar Digital Tech Solutions -->
+    <div class="text-center mt-6">
+      <p class="text-xs font-semibold text-[#E5DACB] drop-shadow">
+        Desenvolvido por <span class="font-bold text-[#FFB300]">Bilar Digital Tech Solutions</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     2. APP SHELL TRAVADO
+     ============================================================ -->
+<div x-show="currentUser" x-cloak class="min-h-screen md:flex print:hidden" :style="currentUser ? 'display:flex !important' : 'display:none !important'">
+
+  <!-- SIDEBAR FIXA -->
+  <aside class="hidden md:flex md:flex-col w-64 shrink-0 border-r p-5 app-desktop-sidebar sidebar-scroll" style="border-color:var(--line); background:var(--surface)">
+    <div class="flex items-center gap-2 mb-8">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--accent-2)]" style="background:var(--surface-2); border:1px solid var(--line)">
+        <span class="w-5 h-5 block" x-html="getIcon('produtos')"></span>
+      </div>
+      <div>
+        <p class="font-display font-black text-lg leading-tight brand-title-gold" x-text="settings.barName"></p>
+        <p class="text-[10px] uppercase tracking-wider text-[var(--text-dim)]">Painel de Gestão</p>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-1">
+      <template x-for="item in menuItems" :key="item.id">
+        <a href="#" class="navlink" :class="view===item.id && 'active'" @click.prevent="goTo(item.id)">
+          <span class="w-[18px] h-[18px] shrink-0" x-html="menuIcon(item.id)"></span><span x-text="t(item.id)"></span>
+          <span x-show="item.id==='notificacoes' && unreadCount()>0" class="ml-auto badge badge-pending" x-text="unreadCount()"></span>
+        </a>
+      </template>
+    </nav>
+    <div class="mt-auto pt-4 border-t" style="border-color:var(--line)">
+      <button type="button" class="text-left hover:opacity-80 w-full mb-3" @click="openProfile()" title="Editar perfil">
+        <p class="text-sm font-semibold truncate" x-text="userNome()"></p>
+        <p class="text-xs text-[var(--text-dim)]" x-text="userRole()==='admin' ? 'Administrador' : 'Funcionário'"></p>
+      </button>
+      <button type="button" class="btn btn-danger btn-sm w-full font-bold flex items-center justify-center gap-1.5" @click="logout()">
+        <span class="w-4 h-4" x-html="getIcon('logout')"></span>
+        <span x-text="t('sair')"></span>
+      </button>
+      <p class="text-[9px] text-[var(--text-dim)] text-center mt-3 font-medium">
+        Desenvolvido por <span class="font-bold text-[var(--accent-2)]">Bilar Digital Tech Solutions</span>
+      </p>
+    </div>
+  </aside>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div class="app-desktop-main-pane flex-1 min-w-0 flex flex-col pb-20 md:pb-0">
+
+    <!-- TOPBAR FIXA -->
+    <header class="shrink-0 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 py-3.5 border-b sticky top-0 z-30" style="border-color:var(--line); background:var(--surface); opacity:.98; backdrop-filter:blur(8px)">
+      <div class="md:hidden flex items-center gap-1.5">
+        <span class="w-5 h-5 text-[var(--accent-2)] inline-block align-middle" x-html="getIcon('produtos')"></span>
+        <span class="font-display font-black text-sm sm:text-base brand-title-gold" x-text="settings.barName"></span>
+      </div>
+      <h2 class="hidden md:block font-display text-lg sm:text-xl font-semibold" x-text="t(view)"></h2>
+      <div class="flex items-center gap-1.5 sm:gap-2.5 ml-auto">
+        
+        <!-- Idioma -->
+        <select class="input !w-auto !py-1 !px-2 text-[11px] sm:text-xs font-bold cursor-pointer" x-model="currentLang" @change="changeLang($event.target.value)" title="Idioma">
+          <option value="pt">🌐 PT</option>
+          <option value="en">🌐 EN</option>
+          <option value="es">🌐 ES</option>
+          <option value="fr">🌐 FR</option>
+          <option value="cga">🌐 CGA</option>
+        </select>
+
+        <!-- Voz Masculina ♂ / Feminina ♀ -->
+        <button type="button" class="btn btn-ghost btn-sm !px-2 !py-1 font-bold text-xs" @click="toggleVoiceGender()" :title="voiceGender==='masculina' ? 'Voz Masculina (Clique para mudar para Feminina)' : 'Voz Feminina (Clique para mudar para Masculina)'" x-text="voiceGender==='masculina' ? '♂' : '♀'"></button>
+
+        <!-- Áudio -->
+        <button type="button" class="btn btn-ghost btn-sm !px-2 !py-1" @click="voiceEnabled=!voiceEnabled; localStorage.setItem('bp_voice', voiceEnabled?'on':'off')" :title="voiceEnabled ? 'Desativar voz' : 'Ativar voz'">
+          <span class="w-4 h-4 block" x-html="voiceEnabled ? getIcon('volume') : getIcon('mute')"></span>
+        </button>
+
+        <!-- Atualizar Sistema -->
+        <button type="button" class="btn btn-ghost btn-sm !px-2 !py-1" @click="forceSystemUpdate()" title="Atualizar Sistema">
+          <span class="w-4 h-4 block shrink-0" x-html="getIcon('refresh')"></span>
+        </button>
+
+        <!-- Tema Claro/Escuro -->
+        <button type="button" class="btn btn-ghost btn-sm !px-2 !py-1" @click="toggleTheme()" :title="darkMode ? 'Modo claro' : 'Modo escuro'">
+          <span class="w-4 h-4 block" x-html="darkMode ? getIcon('sun') : getIcon('moon')"></span>
+        </button>
+
+        <!-- Notificações (Admin) -->
+        <button type="button" class="relative btn btn-ghost btn-sm !px-2" @click="goTo(isAdmin() ? 'notificacoes' : 'dashboard')" x-show="isAdmin()">
+          <span class="w-4 h-4 block" x-html="getIcon('bell')"></span>
+          <span x-show="unreadCount()>0" class="absolute -top-1 -right-1 bg-[var(--danger)] text-white text-[9px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-bold" x-text="unreadCount()"></span>
+        </button>
+
+        <!-- Botão Perfil (Telemóvel) -->
+        <button type="button" class="md:hidden btn btn-ghost btn-sm !px-2 !py-1 text-xs" @click="openProfile()" title="O meu perfil">
+          <span class="w-4 h-4 block" x-html="getIcon('funcionarios')"></span>
+        </button>
+
+        <!-- Botão Sair -->
+        <button type="button" class="btn btn-danger btn-sm !px-2 !py-1 text-xs flex items-center gap-1 font-bold" @click="logout()" title="Sair da conta">
+          <span class="w-4 h-4 block" x-html="getIcon('logout')"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ÁREA DE CONTEÚDO COM ROLAGEM INDEPENDENTE -->
+    <main class="app-desktop-scrollable-content p-3 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <div x-show="view==='dashboard'">
+        <div class="space-y-5 sm:space-y-6">
+          <div>
+            <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-semibold"><span x-text="t('ola')"></span>, <span x-text="userNome().split(' ')[0]"></span> 👋</h1>
+            <p class="text-[var(--text-dim)] text-xs sm:text-sm mt-1" x-text="formatDateLong(todayStr())"></p>
+          </div>
+
+          <!-- Employee dashboard -->
+          <template x-if="!isAdmin()">
+            <div class="space-y-5">
+              <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
+                <div class="card p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-[var(--text-dim)]" x-text="t('vendasHoje')"></p><p class="font-mono text-base sm:text-xl font-bold mt-1" x-text="fmtMT(dayTotals(todayStr()).totalVendas)"></p></div>
+                <div class="card p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-[var(--text-dim)]" x-text="t('vendidos')"></p><p class="font-mono text-base sm:text-xl font-bold mt-1" x-text="dayTotals(todayStr()).totalUnidades"></p></div>
+                <div class="card p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-[var(--text-dim)]" x-text="t('stock')"></p><p class="font-mono text-base sm:text-xl font-bold mt-1" x-text="stockTotalHoje()"></p></div>
+                <div class="card p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-[var(--text-dim)]" x-text="t('presencaHoje')"></p><p class="text-xs sm:text-sm font-semibold mt-1" x-text="attendanceToday(currentUser ? currentUser.username : '') ? t('presente') : t('ausente')"></p></div>
+                <div class="card p-3 sm:p-4"><p class="text-[11px] sm:text-xs text-[var(--text-dim)]" x-text="t('stockBaixo')"></p><p class="font-mono text-base sm:text-xl font-bold mt-1" x-text="stockBaixoCount()"></p></div>
+              </div>
+              
+              <!-- Ações Rápidas -->
+              <div class="card p-4">
+                <p class="label mb-3">Ações Rápidas</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                  <button type="button" class="btn btn-accent text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('controlo')">
+                    <span class="w-4 h-4" x-html="getIcon('controlo')"></span>
+                    <span x-text="t('controlo')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('produtos')">
+                    <span class="w-4 h-4" x-html="getIcon('produtos')"></span>
+                    <span x-text="t('produtos')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('presenca')">
+                    <span class="w-4 h-4" x-html="getIcon('presenca')"></span>
+                    <span x-text="t('presenca')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="openProfile()">
+                    <span class="w-4 h-4" x-html="getIcon('funcionarios')"></span>
+                    <span>O Meu Perfil</span>
+                  </button>
+                </div>
+              </div>
+
+                            <!-- Gestão da Sessão (Funcionário) -->
+              <div class="card p-4">
+                <p class="label mb-3">Opções do Sistema</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-2.5" @click="installPWA()" title="Instalar no telemóvel">
+                    <span class="text-base">📲</span>
+                    <span>Instalar Aplicação</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-2.5" @click="openProfile()">
+                    <span class="w-4 h-4" x-html="getIcon('funcionarios')"></span>
+                    <span>O Meu Perfil</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-2.5" @click="forceSystemUpdate()">
+                    <span class="w-4 h-4" x-html="getIcon('refresh')"></span>
+                    <span>Atualizar Sistema</span>
+                  </button>
+                  <button type="button" class="btn btn-danger text-xs sm:text-sm flex items-center justify-center gap-2 py-2.5 font-bold" @click="logout()">
+                    <span class="w-4 h-4" x-html="getIcon('logout')"></span>
+                    <span>Sair da Conta</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Admin dashboard -->
+          <template x-if="isAdmin()">
+            <div class="space-y-5 sm:space-y-6">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                <div class="card p-3 sm:p-4"><p class="text-[10px] sm:text-xs text-[var(--text-dim)]">VENDAS HOJE</p><p class="font-mono text-lg sm:text-2xl font-bold mt-1" style="color:var(--accent-2)" x-text="fmtMT(dayTotals(todayStr()).totalVendas)"></p></div>
+                <div class="card p-3 sm:p-4"><p class="text-[10px] sm:text-xs text-[var(--text-dim)]">BEBIDAS VENDIDAS</p><p class="font-mono text-lg sm:text-2xl font-bold mt-1" x-text="dayTotals(todayStr()).totalUnidades"></p></div>
+                <div class="card p-3 sm:p-4"><p class="text-[10px] sm:text-xs text-[var(--text-dim)]">EQUIPA / FUNCIONÁRIOS</p><p class="font-mono text-lg sm:text-2xl font-bold mt-1" x-text="totalFuncionariosCount() + ' registados'"></p><p class="text-[10px] text-[var(--text-dim)] mt-0.5" x-text="presentesCount() + ' em serviço hoje'"></p></div>
+                <div class="card p-3 sm:p-4"><p class="text-[10px] sm:text-xs text-[var(--text-dim)]">STOCK BAIXO</p><p class="font-mono text-lg sm:text-2xl font-bold mt-1" style="color:var(--warning)" x-text="stockBaixoCount()"></p></div>
+              </div>
+
+              <!-- Ações Rápidas de Gestão -->
+              <div class="card p-4">
+                <p class="label mb-3">Ações Rápidas de Gestão</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+                  <button type="button" class="btn btn-accent text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('controlo')">
+                    <span class="w-4 h-4" x-html="getIcon('controlo')"></span>
+                    <span x-text="t('controlo')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('produtos')">
+                    <span class="w-4 h-4" x-html="getIcon('produtos')"></span>
+                    <span x-text="t('produtos')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('funcionarios')">
+                    <span class="w-4 h-4" x-html="getIcon('funcionarios')"></span>
+                    <span x-text="t('funcionarios')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('presenca')">
+                    <span class="w-4 h-4" x-html="getIcon('presenca')"></span>
+                    <span x-text="t('presenca')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('fecho')">
+                    <span class="w-4 h-4" x-html="getIcon('fecho')"></span>
+                    <span x-text="t('fecho')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('relatorios')">
+                    <span class="w-4 h-4" x-html="getIcon('relatorios')"></span>
+                    <span x-text="t('relatorios')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('auditoria')">
+                    <span class="w-4 h-4" x-html="getIcon('auditoria')"></span>
+                    <span x-text="t('auditoria')"></span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-3" @click="goTo('configuracoes')">
+                    <span class="w-4 h-4" x-html="getIcon('configuracoes')"></span>
+                    <span x-text="t('configuracoes')"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Gestão da Sessão & Sistema (Admin) -->
+              <div class="card p-4">
+                <p class="label mb-3">Opções do Sistema</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-2.5" @click="installPWA()" title="Instalar no telemóvel">
+                    <span class="text-base">📲</span>
+                    <span>Instalar Aplicação</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost text-xs sm:text-sm flex items-center justify-center gap-2 py-2.5" @click="openProfile()">
+                    <span class="w-4 h-4" x-html="getIcon('funcionarios')"></span>
+                    <span>O Meu Perfil</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm !px-2 !py-1" @click="forceSystemUpdate()" title="Atualizar Sistema">
+          <span class="w-4 h-4 block shrink-0" x-html="getIcon('refresh')"></span>
+        </button>
+                  <button type="button" class="btn btn-danger text-xs sm:text-sm flex items-center justify-center gap-2 py-2.5 font-bold" @click="logout()">
+                    <span class="w-4 h-4" x-html="getIcon('logout')"></span>
+                    <span>Sair da Conta</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Rodapé -->
+          <div class="text-center py-4 border-t" style="border-color:var(--line)">
+            <p class="text-xs text-[var(--text-dim)] font-medium">
+              Bar Pulmão · Desenvolvido por <span class="font-bold text-[var(--accent-2)]">Bilar Digital Tech Solutions</span>
+            </p>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== CONTROLO DIÁRIO ===================== -->
+      </div>
+      <div x-show="view==='controlo'">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+            <div>
+              <p class="text-xs sm:text-sm text-[var(--text-dim)]">Responsável: <b x-text="userNome()"></b></p>
+              <div class="flex items-center gap-2 mt-1">
+                <input type="date" class="input !w-auto !py-1 text-xs sm:text-sm" x-model="selectedDate" @change="ensureDay(selectedDate)">
+                <span class="stamp text-[10px] sm:text-xs" :style="dayRecord(selectedDate).status==='open' ? 'color:var(--success)' : 'color:var(--danger)'" x-text="dayRecord(selectedDate).status==='open' ? 'ABERTO' : 'FECHADO'"></span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 sm:gap-2">
+              <button type="button" class="action-btn text-xs" :disabled="dayRecord(selectedDate).status==='closed'" @click="aplicarRemanescenteComoInicial(selectedDate)" title="Transferir sobrou para Stock Inicial">
+                <span x-html="getIcon('controlo')"></span> Puxar Sobrou p/ Inicial
+              </button>
+              <button type="button" class="action-btn danger text-xs" :disabled="dayRecord(selectedDate).status==='closed'" @click="zerarPlanilha(selectedDate)">
+                <span x-html="getIcon('broom')"></span> <span x-text="t('zerarPlanilha')"></span>
+              </button>
+              <button type="button" class="action-btn text-xs" @click="triggerDailyPDFDownload(selectedDate)">
+                <span x-html="getIcon('download')"></span> <span x-text="t('baixarPDF')"></span>
+              </button>
+              <button type="button" class="action-btn text-xs" @click="exportDailyExcel(selectedDate)">
+                <span x-html="getIcon('excel')"></span> <span x-text="t('baixarExcel')"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card table-scroll-box">
+            <table class="w-full text-xs sm:text-sm min-w-[620px]">
+              <thead>
+                <tr class="text-left text-[var(--text-dim)] text-[10px] sm:text-xs uppercase tracking-wide">
+                  <th class="p-2.5 sm:p-3" x-text="t('produtos')"></th>
+                  <th class="p-2.5 sm:p-3 font-mono" x-text="t('preco')"></th>
+                  <th class="p-2.5 sm:p-3 font-mono" x-text="t('inicial')"></th>
+                  <th class="p-2.5 sm:p-3" x-text="t('entrada')"></th>
+                  <th class="p-2.5 sm:p-3 font-mono" x-text="t('disponivel')"></th>
+                  <th class="p-2.5 sm:p-3" x-text="t('remanescente')"></th>
+                  <th class="p-2.5 sm:p-3 font-mono" x-text="t('saida')"></th>
+                  <th class="p-2.5 sm:p-3 font-mono" x-text="t('total')"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="p in activeProducts()" :key="p.id">
+                  <tr class="ledger-row align-middle">
+                    <td class="p-2.5 sm:p-3 font-medium" x-text="p.name"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="p.price ? fmtMT(p.price) : '—'"></td>
+                    
+                    <!-- Inicial -->
+                    <td class="p-2.5 sm:p-3 font-mono">
+                      <template x-if="!editingStockIni[p.id]">
+                        <div class="flex items-center gap-1">
+                          <span x-text="recordFor(p.id, selectedDate).stockInicial"></span>
+                          <button type="button" class="action-btn !px-1.5 !py-0.5 text-[10px]" :disabled="dayRecord(selectedDate).status==='closed'" @click="startEditStockIni(p.id)" title="Alterar Inicial">
+                            <span x-html="getIcon('edit')"></span>
+                          </button>
+                        </div>
+                      </template>
+                      <template x-if="editingStockIni[p.id]">
+                        <div class="flex items-center gap-1">
+                          <input type="number" min="0" class="input !w-14 sm:!w-16 !py-0.5 !px-1 text-xs" x-model="stockIniInputs[p.id]" @keydown.enter="saveStockIni(p.id)">
+                          <button type="button" class="btn btn-ghost btn-sm !px-1.5 !py-0.5 text-xs" @click="saveStockIni(p.id)">✓</button>
+                          <button type="button" class="btn btn-ghost btn-sm !px-1.5 !py-0.5 text-xs" @click="editingStockIni[p.id]=false">✕</button>
+                        </div>
+                      </template>
+                    </td>
+
+                    <!-- Entrada -->
+                    <td class="p-2.5 sm:p-3">
+                      <template x-if="!editingEntrada[p.id]">
+                        <div>
+                          <div class="flex items-center gap-1">
+                            <input type="number" min="0" class="input !w-12 sm:!w-16 !py-1 text-xs" x-model="entradaInputs[p.id]" :disabled="dayRecord(selectedDate).status==='closed'" placeholder="0" @keydown.enter="addEntrada(p.id)">
+                            <button type="button" class="btn btn-ghost btn-sm !px-1.5 !py-1 text-xs" :disabled="dayRecord(selectedDate).status==='closed'" @click="addEntrada(p.id)" title="Adicionar Entrada">+</button>
+                          </div>
+                          <div class="flex items-center gap-1 mt-0.5">
+                            <span class="text-[9px] sm:text-[10px] text-[var(--text-dim)]" x-text="'total: ' + entradaTotal(recordFor(p.id, selectedDate))"></span>
+                            <button type="button" class="action-btn !px-1 !py-0 text-[9px]" :disabled="dayRecord(selectedDate).status==='closed'" @click="startEditEntrada(p.id)" title="Corrigir total de entrada">
+                              <span x-html="getIcon('edit')"></span>
+                            </button>
+                          </div>
+                        </div>
+                      </template>
+                      <template x-if="editingEntrada[p.id]">
+                        <div class="flex items-center gap-1">
+                          <input type="number" min="0" class="input !w-14 sm:!w-16 !py-0.5 !px-1 text-xs" x-model="entradaEditInputs[p.id]" @keydown.enter="saveEditEntrada(p.id)">
+                          <button type="button" class="btn btn-ghost btn-sm !px-1.5 !py-0.5 text-xs" @click="saveEditEntrada(p.id)">✓</button>
+                          <button type="button" class="btn btn-ghost btn-sm !px-1.5 !py-0.5 text-xs" @click="editingEntrada[p.id]=false">✕</button>
+                        </div>
+                      </template>
+                    </td>
+
+                    <!-- Disponível -->
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="disponivel(recordFor(p.id, selectedDate))"></td>
+
+                    <!-- Remanescente -->
+                    <td class="p-2.5 sm:p-3">
+                      <template x-if="recordFor(p.id, selectedDate).remanescente !== null && recordFor(p.id, selectedDate).remanescente !== undefined && !editingRem[p.id]">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-mono font-semibold" x-text="recordFor(p.id, selectedDate).remanescente"></span>
+                          <button type="button" class="action-btn !px-1.5 !py-0.5 text-[10px]" :disabled="dayRecord(selectedDate).status==='closed'" @click="startEditRem(p.id)" title="Alterar">
+                            <span x-html="getIcon('edit')"></span> <span x-text="t('editar')"></span>
+                          </button>
+                        </div>
+                      </template>
+                      <template x-if="recordFor(p.id, selectedDate).remanescente === null || recordFor(p.id, selectedDate).remanescente === undefined || editingRem[p.id]">
+                        <div class="flex items-center gap-1">
+                          <input type="number" min="0" class="input !w-14 sm:!w-20 !py-1 text-xs" :disabled="dayRecord(selectedDate).status==='closed'"
+                                 :value="remInputs[p.id] !== undefined ? remInputs[p.id] : safeVal(recordFor(p.id, selectedDate).remanescente, '')"
+                                 @input="remInputs[p.id] = $event.target.value" placeholder="—" @keydown.enter="saveRemanescente(p.id)">
+                          <button type="button" class="btn btn-ghost btn-sm !px-1.5 !py-1 text-xs" :disabled="dayRecord(selectedDate).status==='closed'" @click="saveRemanescente(p.id)" title="Guardar">✓</button>
+                          <button type="button" x-show="editingRem[p.id]" class="btn btn-ghost btn-sm !px-1.5 !py-1 text-xs" @click="cancelEditRem(p.id)" title="Cancelar">✕</button>
+                        </div>
+                      </template>
+                    </td>
+
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="safeVal(saida(recordFor(p.id, selectedDate)), '—')"></td>
+                    <td class="p-2.5 sm:p-3 font-mono font-semibold" x-text="totalVendido(recordFor(p.id, selectedDate), p) != null ? fmtMT(totalVendido(recordFor(p.id, selectedDate), p)) : '—'"></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-5 sm:gap-8">
+              <div><p class="label text-[10px]" x-text="t('totalUnidades')"></p><p class="font-mono text-base sm:text-xl font-bold" x-text="dayTotals(selectedDate).totalUnidades"></p></div>
+              <div><p class="label text-[10px]" x-text="t('totalVendas')"></p><p class="font-mono text-base sm:text-xl font-bold" style="color:var(--accent-2)" x-text="fmtMT(dayTotals(selectedDate).totalVendas)"></p></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" x-show="dayRecord(selectedDate).status==='open'" class="btn btn-ghost btn-sm text-xs" @click="confirm('Deseja fechar a sua lista de turno?', ()=>closeMyList())">
+                <span x-html="getIcon('lock')"></span> <span x-text="t('fecharLista')"></span>
+              </button>
+              <template x-if="isAdmin()">
+                <button type="button" x-show="dayRecord(selectedDate).status==='open'" class="btn btn-accent btn-sm text-xs" @click="closeDay(selectedDate)">
+                  <span x-html="getIcon('fecho')"></span> <span x-text="t('fecharDia')"></span>
+                </button>
+              </template>
+              <template x-if="isAdmin()">
+                <button type="button" x-show="dayRecord(selectedDate).status==='closed'" class="btn btn-ghost btn-sm text-xs" @click="reopenDay(selectedDate)" x-text="t('reabrirDia')"></button>
+              </template>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== PRODUTOS ===================== -->
+      </div>
+      <div x-show="view==='produtos'">
+        <div class="space-y-5">
+          
+          <!-- Modal / Card para Criar Nova Categoria -->
+          <div x-show="showNewCategoryModal" x-cloak class="card p-3.5 border-dashed border-[var(--accent)] space-y-2 mb-3 bg-[var(--surface-2)]">
+            <p class="label text-[11px] font-bold" style="color:var(--accent-2)">➕ Adicionar Nova Categoria</p>
+            <div class="flex gap-2">
+              <input type="text" class="input text-xs sm:text-sm flex-1" placeholder="Ex: Cocktails, Licores, Sumos Naturais, Doses..." x-model="newCategoryInput" @keydown.enter.prevent="addCustomCategory()">
+              <button type="button" class="btn btn-accent btn-sm text-xs font-bold" @click="addCustomCategory()">Adicionar</button>
+              <button type="button" class="btn btn-ghost btn-sm text-xs" @click="showNewCategoryModal=false">Cancelar</button>
+            </div>
+          </div>
+
+          <div class="card p-4">
+            <p class="label mb-3" x-text="t('adicionarProduto')"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              <input type="text" class="input text-xs sm:text-sm" :placeholder="t('nomeProduto')" x-model="newProdName">
+              
+              <!-- Seletor de Categorias & Botão Adicionar Categoria -->
+              <div class="flex items-center gap-1.5">
+                <select class="input text-xs sm:text-sm flex-1" x-model="newProdCategory">
+                  <template x-for="cat in categories" :key="cat">
+                    <option :value="cat" x-text="cat"></option>
+                  </template>
+                </select>
+                <button type="button" class="btn btn-ghost btn-sm !px-2 text-xs font-bold shrink-0" @click="showNewCategoryModal = !showNewCategoryModal" title="Criar Nova Categoria">
+                  ➕
+                </button>
+              </div>
+
+              <input type="number" min="0" class="input text-xs sm:text-sm" :placeholder="t('qtdInicial')" x-model="newProdQtyInicial">
+              <template x-if="!isAdmin()"><button type="button" class="btn btn-accent text-xs sm:text-sm" @click="addProduct()">Adicionar</button></template>
+            </div>
+            <template x-if="isAdmin()">
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 mt-2.5">
+                <input type="number" min="0" class="input text-xs sm:text-sm" :placeholder="t('preco') + ' (MT)'" x-model="newProdPrice">
+                <input type="number" min="0" class="input text-xs sm:text-sm" :placeholder="t('stockMinimo')" x-model="newProdStockMin">
+                <div></div>
+                <button type="button" class="btn btn-accent text-xs sm:text-sm font-bold" @click="addProduct()">Registar Produto</button>
+              </div>
+            </template>
+          </div>
+
+          <div class="card p-4">
+            <p class="label mb-3">Bebidas & Produtos Registados</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <template x-for="p in activeProducts()" :key="p.id">
+                <div class="card-2 p-3.5">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-semibold text-sm" x-text="p.name"></p>
+                      <p class="text-[11px] text-[var(--text-dim)]" x-text="p.category"></p>
+                    </div>
+                    <span class="badge" :class="disponivel(recordFor(p.id, todayStr()))<=0 ? 'badge-closed' : (disponivel(recordFor(p.id, todayStr()))<=p.stockMinimo ? 'badge-pending' : 'badge-open')"
+                      x-text="disponivel(recordFor(p.id, todayStr()))<=0 ? '🔴 Esgotado' : (disponivel(recordFor(p.id, todayStr()))<=p.stockMinimo ? '⚠️ Stock baixo' : '✔ Normal')"></span>
+                  </div>
+                  <p class="font-mono text-base sm:text-lg font-bold mt-2" x-text="fmtMT(p.price)"></p>
+                  <p class="text-[11px] text-[var(--text-dim)]">Stock hoje: <span class="font-mono" x-text="disponivel(recordFor(p.id, todayStr()))"></span> · mín. <span class="font-mono" x-text="p.stockMinimo"></span></p>
+                  <div class="flex gap-2 mt-3">
+                    <button type="button" x-show="isAdmin()" class="action-btn flex-1 justify-center" @click="configureProduct(p)">
+                      <span x-html="getIcon('edit')"></span> Editar
+                    </button>
+                    <button type="button" class="action-btn danger flex-1 justify-center" @click="deactivateProduct(p)">
+                      <span x-html="getIcon('trash')"></span> Remover
+                    </button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== FUNCIONÁRIOS ===================== -->
+      </div>
+      <div x-show="view==='funcionarios'">
+        <div class="space-y-4">
+          <div class="card p-4">
+            <p class="label mb-3" x-text="t('cadastrarFunc')"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              <input type="text" class="input text-xs sm:text-sm" placeholder="Nome completo" x-model="newUserNome">
+              <input type="text" class="input text-xs sm:text-sm" placeholder="Nome de utilizador" x-model="newUserUsername">
+              <input type="text" class="input text-xs sm:text-sm" placeholder="Telemóvel (+258)" x-model="newUserTelefone">
+              <button type="button" class="btn btn-accent text-xs sm:text-sm font-bold" @click="addUser()">Gerar Código de Acesso</button>
+            </div>
+          </div>
+
+          <!-- Banner de Código -->
+          <template x-if="lastGeneratedCode">
+            <div class="card p-4 shadow-lg" style="border-color:var(--accent)">
+              <p class="label mb-1">Código de Acesso Criado</p>
+              <div class="flex items-baseline gap-3 my-1">
+                <span class="text-xs sm:text-sm">Utilizador: <b x-text="'@'+lastGeneratedUsername"></b></span>
+                <span class="text-xs sm:text-sm">Código:</span>
+                <span class="font-mono text-xl sm:text-2xl font-bold" style="color:var(--accent-2)" x-text="lastGeneratedCode"></span>
+              </div>
+              <p class="text-[11px] text-[var(--text-dim)] mb-3">Envie este código ao funcionário para ele ativar a conta no telemóvel.</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="action-btn" @click="shareUserCredentials({nome: lastGeneratedUsername, username: lastGeneratedUsername, accessCode: lastGeneratedCode}, 'copy')">
+                  <span x-html="getIcon('copy')"></span> Copiar Acesso
+                </button>
+                <button type="button" class="action-btn whatsapp" @click="shareUserCredentials({nome: lastGeneratedUsername, username: lastGeneratedUsername, accessCode: lastGeneratedCode}, 'whatsapp')">
+                  <span x-html="getIcon('whatsapp')"></span> Enviar por WhatsApp
+                </button>
+              </div>
+            </div>
+          </template>
+
+          <div class="card p-4">
+            <div class="flex items-center justify-between mb-3">
+              <p class="label" x-text="t('equipa')"></p>
+              <span class="badge badge-open" x-text="employeesList().length + ' funcionários'"></span>
+            </div>
+            
+            <div class="space-y-2">
+              <template x-for="u in employeesList()" :key="u.username">
+                <div class="flex flex-wrap items-center justify-between card-2 p-3 gap-2">
+                  <div>
+                    <p class="font-medium text-xs sm:text-sm" x-text="u.nome"></p>
+                    <p class="text-[11px] text-[var(--text-dim)]" x-text="'@' + u.username + (u.telefone ? ' · ' + u.telefone : '')"></p>
+                    <p class="text-[11px] mt-0.5" style="color:var(--warning)">
+                      🔑 Código: <b class="font-mono" x-text="u.accessCode || u.senha || '—'"></b> 
+                      <span class="text-[var(--text-dim)]" x-text="u.activated ? '(Ativado)' : '(Aguardando ativação)'"></span>
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" class="action-btn" @click="editUser(u)" title="Alterar">
+                      <span x-html="getIcon('edit')"></span> <span x-text="t('editar')"></span>
+                    </button>
+                    <button type="button" class="action-btn" @click="shareUserCredentials(u, 'copy')" title="Copiar">
+                      <span x-html="getIcon('copy')"></span> <span x-text="t('copiarCreds')"></span>
+                    </button>
+                    <button type="button" class="action-btn whatsapp" @click="shareUserCredentials(u, 'whatsapp')" title="WhatsApp">
+                      <span x-html="getIcon('whatsapp')"></span> <span x-text="t('whatsapp')"></span>
+                    </button>
+                    <button type="button" class="action-btn danger" @click="deleteUser(u)" title="Remover">
+                      <span x-html="getIcon('trash')"></span> <span x-text="t('excluir')"></span>
+                    </button>
+                  </div>
+                </div>
+              </template>
+              <p x-show="employeesList().length===0" class="text-xs sm:text-sm text-[var(--text-dim)] text-center p-4">Nenhum funcionário registado no seu bar ainda.</p>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== PRESENÇA ===================== -->
+      </div>
+      <div x-show="view==='presenca'">
+        <div class="space-y-4">
+          <div class="card p-4 sm:p-5" x-show="!isAdmin()">
+            <p class="label mb-3">O seu registo de presença</p>
+            <div class="flex items-center gap-4 flex-wrap">
+              <div>
+                <p class="text-xs text-[var(--text-dim)]">Entrada</p>
+                <p class="font-mono text-base sm:text-lg" x-text="attendanceTime(currentUser ? currentUser.username : '')"></p>
+              </div>
+              <div>
+                <p class="text-xs text-[var(--text-dim)]">Estado</p>
+                <p class="text-sm sm:text-base font-semibold" x-text="attendanceToday(currentUser ? currentUser.username : '') ? t('presente') : t('ausente')"></p>
+              </div>
+              <div class="ml-auto flex gap-2">
+                <button type="button" class="btn btn-accent text-xs sm:text-sm" :disabled="!!attendanceToday(currentUser ? currentUser.username : '')" @click="marcarEntrada()" x-text="t('marcarEntrada')"></button>
+                <button type="button" class="btn btn-danger text-xs sm:text-sm" :disabled="!attendanceToday(currentUser ? currentUser.username : '')" @click="marcarSaida()" x-text="t('marcarSaida')"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card overflow-x-auto">
+            <p class="label p-4 pb-1">Histórico de Presenças</p>
+            <table class="w-full text-xs sm:text-sm mt-1">
+              <thead><tr class="text-left text-[var(--text-dim)] text-[10px] sm:text-xs uppercase"><th class="p-2.5 sm:p-3">Funcionário</th><th class="p-2.5 sm:p-3">Data</th><th class="p-2.5 sm:p-3">Entrada</th><th class="p-2.5 sm:p-3">Saída</th><th class="p-2.5 sm:p-3">Horas</th></tr></thead>
+              <tbody>
+                <template x-for="a in [...attendance].reverse().slice(0,25)" :key="a.id">
+                  <tr class="ledger-row">
+                    <td class="p-2.5 sm:p-3" x-text="a.employeeName"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="a.date"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="a.entryTime"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="a.exitTime || '—'"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="fmtHours(a.workedMinutes)"></td>
+                  </tr>
+                </template>
+                <tr x-show="attendance.length===0"><td colspan="5" class="p-5 text-center text-[var(--text-dim)]">Sem presenças registadas hoje.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== FECHO DO DIA ===================== -->
+      </div>
+      <div x-show="view==='fecho'">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <input type="date" class="input !w-auto !py-1 text-xs sm:text-sm" x-model="selectedDate" @change="ensureDay(selectedDate)">
+            <span class="stamp text-[10px] sm:text-xs" :style="dayRecord(selectedDate).status==='open' ? 'color:var(--success)' : 'color:var(--danger)'" x-text="dayRecord(selectedDate).status==='open' ? 'ABERTO' : 'FECHADO'"></span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="card p-3"><p class="text-[10px] text-[var(--text-dim)] uppercase">Total Vendido</p><p class="font-mono text-base sm:text-xl font-bold mt-0.5" style="color:var(--accent-2)" x-text="fmtMT(dayTotals(selectedDate).totalVendas)"></p></div>
+            <div class="card p-3"><p class="text-[10px] text-[var(--text-dim)] uppercase">Bebidas Vendidas</p><p class="font-mono text-base sm:text-xl font-bold mt-0.5" x-text="dayTotals(selectedDate).totalUnidades"></p></div>
+            <div class="card p-3"><p class="text-[10px] text-[var(--text-dim)] uppercase">Estado do Dia</p><p class="text-xs sm:text-sm font-semibold mt-0.5" x-text="dayRecord(selectedDate).status==='open' ? 'Aberto' : 'Encerrado'"></p></div>
+            <div class="card p-3"><p class="text-[10px] text-[var(--text-dim)] uppercase">Responsável</p><p class="text-xs sm:text-sm font-semibold truncate mt-0.5" x-text="userNome()"></p></div>
+          </div>
+
+          <div class="card table-scroll-box">
+            <table class="w-full text-xs sm:text-sm min-w-[580px]">
+              <thead><tr class="text-left text-[var(--text-dim)] text-[10px] sm:text-xs uppercase"><th class="p-2.5 sm:p-3">Produto</th><th class="p-2.5 sm:p-3 font-mono">Inicial</th><th class="p-2.5 sm:p-3 font-mono">Entrada</th><th class="p-2.5 sm:p-3 font-mono">Disponível</th><th class="p-2.5 sm:p-3 font-mono">Sobrou</th><th class="p-2.5 sm:p-3 font-mono">Saída</th><th class="p-2.5 sm:p-3 font-mono">Total</th></tr></thead>
+              <tbody>
+                <template x-for="p in activeProducts()" :key="p.id">
+                  <tr class="ledger-row">
+                    <td class="p-2.5 sm:p-3 font-medium" x-text="p.name"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="recordFor(p.id, selectedDate).stockInicial"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="entradaTotal(recordFor(p.id, selectedDate))"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="disponivel(recordFor(p.id, selectedDate))"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="safeVal(recordFor(p.id, selectedDate).remanescente, '—')"></td>
+                    <td class="p-2.5 sm:p-3 font-mono" x-text="safeVal(saida(recordFor(p.id, selectedDate)), '—')"></td>
+                    <td class="p-2.5 sm:p-3 font-mono font-semibold" x-text="totalVendido(recordFor(p.id, selectedDate), p) != null ? fmtMT(totalVendido(recordFor(p.id, selectedDate), p)) : '—'"></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="flex justify-end gap-2 pt-2">
+            <template x-if="isAdmin()">
+              <button type="button" x-show="dayRecord(selectedDate).status==='open'" class="btn btn-accent btn-sm text-xs font-bold" @click="closeDay(selectedDate)">
+                <span x-html="getIcon('lock')"></span> Confirmar Encerramento do Dia
+              </button>
+            </template>
+            <template x-if="isAdmin()">
+              <button type="button" x-show="dayRecord(selectedDate).status==='closed'" class="btn btn-ghost btn-sm text-xs" @click="reopenDay(selectedDate)">Reabrir Dia</button>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== HISTÓRICO / AUDITORIA ===================== -->
+      </div>
+      <div x-show="view==='auditoria'">
+        <div class="space-y-4">
+          <div class="card p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <p class="label">Histórico de Atividades do Bar</p>
+                <p class="text-xs text-[var(--text-dim)]">Registo de todas as ações realizadas no sistema.</p>
+              </div>
+              <span class="badge badge-open" x-text="auditLogs.length + ' registos'"></span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm">
+                <thead>
+                  <tr class="text-left text-[var(--text-dim)] text-[10px] sm:text-xs uppercase border-b" style="border-color:var(--line)">
+                    <th class="p-2.5">Data & Hora</th>
+                    <th class="p-2.5">Utilizador</th>
+                    <th class="p-2.5">Ação Realizada</th>
+                    <th class="p-2.5">Detalhes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-for="log in auditLogs" :key="log.id">
+                    <tr class="ledger-row">
+                      <td class="p-2.5 font-mono text-[11px] text-[var(--text-dim)]" x-text="formatDateTime(log.timestamp)"></td>
+                      <td class="p-2.5 font-medium" x-text="log.userName"></td>
+                      <td class="p-2.5 font-semibold" style="color:var(--accent-2)" x-text="log.action"></td>
+                      <td class="p-2.5 text-[var(--text-dim)]" x-text="log.details"></td>
+                    </tr>
+                  </template>
+                  <tr x-show="auditLogs.length===0">
+                    <td colspan="4" class="p-6 text-center text-[var(--text-dim)]">Nenhum registo no histórico ainda.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== NOTIFICAÇÕES ===================== -->
+      </div>
+      <div x-show="view==='notificacoes'">
+        <div class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="label">Mensagens & Avisos</p>
+            <button type="button" class="btn btn-ghost btn-sm text-xs" @click="markAllRead()">Marcar todas como lidas</button>
+          </div>
+          <template x-for="n in notifications" :key="n.id">
+            <div class="card-2 p-3 flex items-start justify-between gap-3" :style="!n.read && 'border-color:var(--accent)'">
+              <div>
+                <p class="font-medium text-xs sm:text-sm" x-text="n.title"></p>
+                <p class="text-xs text-[var(--text-dim)] mt-0.5" x-text="n.message"></p>
+                <p class="text-[10px] text-[var(--text-dim)] mt-1 font-mono" x-text="formatDateTime(n.createdAt)"></p>
+              </div>
+              <button type="button" x-show="!n.read" class="action-btn shrink-0" @click="markRead(n)">Lida</button>
+            </div>
+          </template>
+          <p x-show="notifications.length===0" class="text-xs sm:text-sm text-[var(--text-dim)] text-center p-4">Sem mensagens pendentes.</p>
+        </div>
+      </template>
+
+      <!-- ===================== RELATÓRIOS ===================== -->
+      </div>
+      <div x-show="view==='relatorios'">
+        <div class="space-y-4">
+          <div class="card p-3 sm:p-4 flex flex-wrap items-end gap-2.5 sm:gap-3">
+            <div>
+              <label class="label block mb-1">Período</label>
+              <select class="input text-xs sm:text-sm" x-model="reportRange">
+                <option value="today">Hoje</option>
+                <option value="yesterday">Ontem</option>
+                <option value="last7">Últimos 7 dias</option>
+                <option value="month">Este mês</option>
+                <option value="custom">Personalizado</option>
+              </select>
+            </div>
+            <template x-if="reportRange==='custom'">
+              <div class="flex gap-2">
+                <div><label class="label block mb-1">De</label><input type="date" class="input text-xs" x-model="reportStart"></div>
+                <div><label class="label block mb-1">Até</label><input type="date" class="input text-xs" x-model="reportEnd"></div>
+              </div>
+            </template>
+            <div class="ml-auto flex gap-2">
+              <button type="button" class="action-btn text-xs" @click="triggerReportPDFDownload()">
+                <span x-html="getIcon('download')"></span> <span x-text="t('baixarPDF')"></span>
+              </button>
+              <button type="button" class="action-btn text-xs" @click="exportReportExcel()">
+                <span x-html="getIcon('excel')"></span> <span x-text="t('baixarExcel')"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card p-3 sm:p-4">
+            <p class="label mb-2">Resumo de Vendas</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
+              <div class="card-2 p-3"><p class="text-[10px] text-[var(--text-dim)]">Total Arrecadado</p><p class="font-mono text-sm sm:text-lg font-bold" x-text="fmtMT(salesReportRows().reduce((s,r)=>s+(r.total||0),0))"></p></div>
+              <div class="card-2 p-3"><p class="text-[10px] text-[var(--text-dim)]">Unidades Vendidas</p><p class="font-mono text-sm sm:text-lg font-bold" x-text="salesReportRows().reduce((s,r)=>s+(r.saida||0),0)"></p></div>
+              <div class="card-2 p-3"><p class="text-[10px] text-[var(--text-dim)]">Dias no Período</p><p class="font-mono text-sm sm:text-lg font-bold" x-text="reportDates().length"></p></div>
+              <div class="card-2 p-3"><p class="text-[10px] text-[var(--text-dim)]">Média Diária</p><p class="font-mono text-sm sm:text-lg font-bold" x-text="fmtMT(salesReportRows().reduce((s,r)=>s+(r.total||0),0) / Math.max(1,reportDates().length))"></p></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm">
+                <thead><tr class="text-left text-[var(--text-dim)] text-[10px] sm:text-xs uppercase"><th class="p-2">Data</th><th class="p-2">Produto</th><th class="p-2 font-mono">Vendas</th><th class="p-2 font-mono">Preço</th><th class="p-2 font-mono">Total</th></tr></thead>
+                <tbody>
+                  <template x-for="(r,i) in salesReportRows()" :key="i">
+                    <tr class="ledger-row"><td class="p-2 font-mono" x-text="r.date"></td><td class="p-2 font-medium" x-text="r.product"></td><td class="p-2 font-mono" x-text="r.saida"></td><td class="p-2 font-mono" x-text="fmtMT(r.price)"></td><td class="p-2 font-mono font-semibold" x-text="fmtMT(r.total)"></td></tr>
+                  </template>
+                  <tr x-show="salesReportRows().length===0"><td colspan="5" class="p-5 text-center text-[var(--text-dim)]">Sem vendas registadas para o período.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- ===================== CONFIGURAÇÕES ===================== -->
+      </div>
+      <div x-show="view==='configuracoes'">
+        <div class="space-y-4 max-w-lg">
+          <div class="card p-4 sm:p-5 space-y-3.5">
+            <p class="label mb-1">Definições do Bar</p>
+            <div><label class="label block mb-1">Nome do Bar</label><input type="text" class="input text-xs sm:text-sm" x-model="settings.barName"></div>
+            <div><label class="label block mb-1">Slogan</label><input type="text" class="input text-xs sm:text-sm" x-model="settings.tagline"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="label block mb-1">Hora de abertura</label><input type="time" class="input text-xs sm:text-sm" x-model="settings.horaEntrada"></div>
+              <div><label class="label block mb-1">Hora de fecho</label><input type="time" class="input text-xs sm:text-sm" x-model="settings.horaSaida"></div>
+            </div>
+            <div><label class="label block mb-1">Alerta de stock mínimo padrão</label><input type="number" min="0" class="input text-xs sm:text-sm" x-model="settings.stockMinimoPadrao"></div>
+            <button type="button" class="btn btn-accent w-full text-xs sm:text-sm py-2.5 font-bold" @click="persistBar(); toast('Definições guardadas com sucesso.')" x-text="t('guardarConfig')"></button>
+          </div>
+
+          <div class="card p-4 space-y-2.5">
+            <p class="label mb-1">Ações de Conta e Sistema</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" class="btn btn-ghost text-xs flex items-center justify-center gap-1.5 py-2.5" @click="openProfile()">
+                <span class="w-4 h-4" x-html="getIcon('funcionarios')"></span>
+                <span>O Meu Perfil</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm !px-2 !py-1" @click="forceSystemUpdate()" title="Atualizar Sistema">
+          <span class="w-4 h-4 block shrink-0" x-html="getIcon('refresh')"></span>
+        </button>
+              <button type="button" class="btn btn-danger text-xs flex items-center justify-center gap-1.5 py-2.5 font-bold" @click="logout()">
+                <span class="w-4 h-4" x-html="getIcon('logout')"></span>
+                <span>Sair da Conta</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </template>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t flex justify-around py-1.5" style="background:var(--surface); border-color:var(--line)">
+    <template x-for="item in menuItems.slice(0,5)" :key="item.id">
+      <a href="#" class="flex flex-col items-center text-[9px] gap-0.5 px-2 py-1 rounded-lg" :class="view===item.id ? 'text-[var(--accent-2)] font-bold' : 'text-[var(--text-dim)]'" @click.prevent="goTo(item.id)">
+        <span class="w-4 h-4" x-html="menuIcon(item.id)"></span><span x-text="t(item.id)"></span>
+      </a>
+    </template>
+  </nav>
+</div>
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
